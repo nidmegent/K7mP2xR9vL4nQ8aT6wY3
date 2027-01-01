@@ -48,6 +48,32 @@ window.addEventListener("load", () => {
 
 });
 
+
+/*==================================================
+
+HEADER
+
+==================================================*/
+
+const header = document.querySelector(".header");
+
+window.addEventListener("scroll", () => {
+
+    if (!header) return;
+
+    if (window.scrollY > 80) {
+
+        header.classList.add("active");
+
+    } else {
+
+        header.classList.remove("active");
+
+    }
+
+});
+
+
 /*==================================================
 
 HERO ANIMATION
@@ -146,38 +172,19 @@ progress.className = "scroll-progress";
 
 document.body.appendChild(progress);
 
-function updateScrollProgress() {
+window.addEventListener("scroll",()=>{
 
     const total =
         document.documentElement.scrollHeight
         - window.innerHeight;
 
-    const percent = total > 0
-        ? Math.min(
-            100,
-            Math.max(
-                0,
-                (window.scrollY / total) * 100
-            )
-        )
-        : 0;
+    const percent =
+        (window.scrollY / total) * 100;
 
-    progress.style.width = percent + "%";
+    progress.style.width =
+        percent + "%";
 
-}
-
-window.addEventListener(
-    "scroll",
-    updateScrollProgress,
-    { passive: true }
-);
-
-window.addEventListener(
-    "resize",
-    updateScrollProgress
-);
-
-updateScrollProgress();
+});
 
 
 /*==================================================
@@ -192,38 +199,89 @@ window.addEventListener("resize",()=>{
 
 });
 
+console.log("TEAM PAGE READY");
+
 /*==================================================
-PLAYER FILTER - delegated for static and Firestore cards
+
+PLAYER FILTER
+
 ==================================================*/
-document.addEventListener("click", (event) => {
-    const button = event.target.closest(".filter-btn");
-    if (!button) return;
-    const filter = button.dataset.filter || "all";
-    document.querySelectorAll(".filter-btn").forEach((item) => {
-        const active = item === button;
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-pressed", String(active));
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const playerCards = document.querySelectorAll(".player-card");
+
+if (filterButtons.length && playerCards.length) {
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            // Active Button
+            filterButtons.forEach(btn =>
+                btn.classList.remove("active")
+            );
+
+            button.classList.add("active");
+
+            const filter = button.dataset.filter;
+
+            playerCards.forEach(card => {
+
+                const category = card.dataset.category;
+
+                // 一度消す
+                gsap.to(card, {
+
+                    opacity: 0,
+
+                    y: 20,
+
+                    duration: .25,
+
+                    onComplete: () => {
+
+                        if (
+                            filter === "all" ||
+                            category === filter
+                        ) {
+
+                            card.style.display = "block";
+
+                            gsap.fromTo(card,
+
+                                {
+                                    opacity: 0,
+                                    y: 30,
+                                    scale: .98
+                                },
+
+                                {
+                                    opacity: 1,
+                                    y: 0,
+                                    scale: 1,
+                                    duration: .45,
+                                    ease: "power3.out"
+                                }
+
+                            );
+
+                        } else {
+
+                            card.style.display = "none";
+
+                        }
+
+                    }
+
+                });
+
+            });
+
+        });
+
     });
-    const cards = [...document.querySelectorAll(".player-card")];
-    cards.forEach((card, index) => {
-        const match = filter === "all" || card.dataset.category === filter;
-        card.classList.remove("is-filter-hidden", "is-filter-visible");
-        if (!match) {
-            card.style.display = "none";
-            card.style.opacity = "0";
-            card.style.transform = "translateY(14px)";
-            return;
-        }
-        card.style.display = "block";
-        card.style.opacity = "0";
-        card.style.transform = "translateY(14px)";
-        window.setTimeout(() => {
-            card.style.transition = "opacity .38s ease, transform .38s ease";
-            card.style.opacity = "1";
-            card.style.transform = "translateY(0)";
-        }, Math.min(index * 35, 280));
-    });
-});
+
+}
 
 /*==================================================
 
@@ -424,4 +482,34 @@ window.addEventListener("load",()=>{
 
     ScrollTrigger.refresh();
 
+});
+
+console.log("%cTEAM PAGE READY",
+"color:#2962FF;font-size:18px;font-weight:bold;");
+
+
+/*==================================================
+PLAYER CARD SCROLL REVEAL
+==================================================*/
+document.addEventListener("DOMContentLoaded", () => {
+  const cards = Array.from(document.querySelectorAll(".player-card"));
+  if (!cards.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    cards.forEach(card => card.classList.add("is-visible"));
+    return;
+  }
+  if (!("IntersectionObserver" in window)) {
+    cards.forEach(card => card.classList.add("is-visible"));
+    return;
+  }
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const index = cards.indexOf(entry.target);
+      entry.target.style.transitionDelay = `${(index % 3) * 90}ms`;
+      entry.target.classList.add("is-visible");
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+  cards.forEach(card => observer.observe(card));
 });
