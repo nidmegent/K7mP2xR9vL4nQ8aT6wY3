@@ -383,6 +383,7 @@ BACKGROUND GRID
 }
 /*==================================================
 PLAYER FILTER — MATCH NEWS FILTER DESIGN
+Copied from NEWS filter styling; class names retained for team.js.
 ==================================================*/
 .player-filter{
     display:flex;
@@ -406,18 +407,35 @@ PLAYER FILTER — MATCH NEWS FILTER DESIGN
     text-transform:uppercase;
     transition:color .3s ease;
     white-space:nowrap;
+    background:transparent;
+    border:0;
+    cursor:pointer;
 }
-.filter-btn:hover,.filter-btn.active{color:var(--blue);}
+.filter-btn:hover{color:var(--blue);}
+.filter-btn.active{color:var(--blue);}
 .filter-btn::after{
-    content:"";position:absolute;left:0;bottom:-21px;width:0;height:2px;
-    background:var(--blue);transition:width .35s cubic-bezier(.25,.46,.45,.94);
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-21px;
+    width:0;
+    height:2px;
+    background:var(--blue);
+    transition:width .35s cubic-bezier(.25,.46,.45,.94);
 }
 .filter-btn.active::after{width:100%;}
 @media(max-width:768px){
-  .player-filter{gap:28px;margin-bottom:48px;padding:0 0 18px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
-  .filter-btn{font-size:.78rem;letter-spacing:.12em;}
-  .filter-btn::after{bottom:-19px;}
+    .player-filter{
+        gap:28px;
+        margin-bottom:50px;
+        padding-bottom:18px;
+        overflow-x:auto;
+        -webkit-overflow-scrolling:touch;
+    }
+    .filter-btn{font-size:.75rem;}
+    .filter-btn::after{bottom:-19px;}
 }
+
 /*==================================================
 PLAYER GRID
 ==================================================*/
