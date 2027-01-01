@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLAYER | Nidmegent Esports</title>
+<meta name="description" content="Nidmegent Esports Player Profile">
+<link rel="icon" href="favicon.ico"type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="player.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="kyoto.css">
+</head>
+
+<body class="kyoto-page kyoto-player">
+
+    <!--==================================================
+    COMMON HEADER
+    ==================================================-->
+
+    <div id="site-header"></div>
+    <main>
+
+    <!--==================================================
+    PLAYER PROFILE
+    ==================================================-->
+
+    <main class="player-page">
+
+        <!--==================================================
+        PROFILE
+        ==================================================-->
+
+        <section class="player-profile">
+
+            <div class="player-container">
+
+                <!-- PLAYER PHOTO -->
+
+                <div class="player-photo">
+
+                    <img
+                        id="playerImage"
+                        src="player/comingsoon.png"
+                        alt=""
+                    >
+
+                </div>
+
+
+                <!-- PLAYER INFORMATION -->
+
+                <div class="player-information">
+
+                    <span
+                        id="playerRole"
+                        class="player-role"
+                    >
+                        ATHLETE
+                    </span>
+
+                    <h1
+                        id="playerName"
+                        class="player-name"
+                    >
+                        Player
+                    </h1>
+
+
+                    <!-- BASIC INFORMATION -->
+
+                    <div class="player-basic">
+
+                        <span id="playerRealName">-</span>
+
+                        <span id="playerBirthday">-</span>
+
+                    </div>
+
+
+                    <!-- SOCIAL LINKS -->
+
+                    <div class="player-social">
+
+                        <a
+                            id="playerX"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="X"
+                        >
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+
+                        <a
+                            id="playerYoutube"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="YouTube"
+                        >
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                        <a
+                            id="playerTwitch"
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Twitch"
+                        >
+                            <i class="fa-brands fa-twitch"></i>
+                        </a>
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="player-description">
+
+                        <p id="playerDescription">-</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!--==================================================
+        RESULTS
+        ==================================================-->
+
+        <section class="player-result">
+
+            <div class="player-container">
+
+                <h2>RESULT</h2>
+
+                <div id="playerResults"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!--==================================================
+    COMMON FOOTER
+    ==================================================-->
+    </main>
+    <div id="site-footer"></div>
+
+
+    <!--==================================================
+    JAVASCRIPT
+    ==================================================-->
+
+    <script src="common.js"></script>
+
+    <script src="player.js"></script>
+
+<script type="module" src="player-firebase.js"></script>
+</body>
+
+</html>

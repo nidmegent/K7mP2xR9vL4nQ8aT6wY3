@@ -1,0 +1,168 @@
+
+/*==================================================
+NIDMEGENT RECRUIT JS
+==================================================*/
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    /*==================================================
+    SCROLL REVEAL
+    ==================================================*/
+
+    const revealElements =
+        document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window) {
+
+        const revealObserver =
+            new IntersectionObserver(
+
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (!entry.isIntersecting) {
+                            return;
+                        }
+
+                        entry.target.classList.add("show");
+
+                        revealObserver.unobserve(
+                            entry.target
+                        );
+
+                    });
+
+                },
+
+                {
+                    threshold: 0.12,
+                    rootMargin: "0px 0px -50px 0px"
+                }
+
+            );
+
+        revealElements.forEach(element => {
+
+            revealObserver.observe(element);
+
+        });
+
+    } else {
+
+        revealElements.forEach(element => {
+
+            element.classList.add("show");
+
+        });
+
+    }
+
+
+    /*==================================================
+    RECRUIT POSITION CARDS
+    ==================================================*/
+
+    const positionCards =
+        document.querySelectorAll(".role-item");
+
+    if (
+        "IntersectionObserver" in window &&
+        positionCards.length
+    ) {
+
+        const positionObserver =
+            new IntersectionObserver(
+
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (!entry.isIntersecting) {
+                            return;
+                        }
+
+                        entry.target.classList.add("show");
+
+                        positionObserver.unobserve(
+                            entry.target
+                        );
+
+                    });
+
+                },
+
+                {
+                    threshold: 0.12,
+                    rootMargin: "0px 0px -40px 0px"
+                }
+
+            );
+
+        positionCards.forEach(card => {
+
+            positionObserver.observe(card);
+
+        });
+
+    } else {
+
+        positionCards.forEach(card => {
+
+            card.classList.add("show");
+
+        });
+
+    }
+
+
+    /*==================================================
+    SMOOTH ANCHOR
+    ==================================================*/
+
+    document
+        .querySelectorAll('a[href^="#"]')
+        .forEach(link => {
+
+            link.addEventListener("click", event => {
+
+                const targetId =
+                    link.getAttribute("href");
+
+                if (!targetId || targetId === "#") {
+                    return;
+                }
+
+                const target =
+                    document.querySelector(targetId);
+
+                if (!target) {
+                    return;
+                }
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            });
+
+        });
+
+
+    /*==================================================
+    CURRENT YEAR
+    ==================================================*/
+
+    document
+        .querySelectorAll(".current-year")
+        .forEach(element => {
+
+            element.textContent =
+                new Date().getFullYear();
+
+        });
+
+});

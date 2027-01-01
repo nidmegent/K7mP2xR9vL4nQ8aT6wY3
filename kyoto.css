@@ -1,0 +1,2205 @@
+
+/*==================================================
+
+    NIDMEGENT ESPORTS
+
+    KYOTO CINEMATIC — CSS EDITION
+
+    TRADITION MEETS COMPETITION.
+
+    Version : 1.0
+
+==================================================*/
+
+
+/*==================================================
+01. GLOBAL SETTINGS
+==================================================*/
+
+.kyoto-page {
+
+    --kyoto-base: #111111;
+    --kyoto-accent: #e6002f;
+    --kyoto-glow: rgba(230, 0, 47, 0.16);
+    --kyoto-line: rgba(230, 0, 47, 0.08);
+
+    --kyoto-height: 850px;
+    --kyoto-pattern: none;
+    --kyoto-pattern-size: 48px 48px;
+
+    background-color: var(--kyoto-base);
+
+}
+
+
+/*==================================================
+02. CINEMATIC BACKGROUND
+==================================================*/
+
+.kyoto-page main {
+
+    position: relative;
+    isolation: isolate;
+
+    background-color: var(--kyoto-base);
+
+    background-image:
+
+        /* 下部へのフェード */
+
+        linear-gradient(
+            to bottom,
+            transparent 0%,
+            rgba(17, 17, 17, 0.15) 35%,
+            #111111 100%
+        ),
+
+        /* 和柄 */
+
+        var(--kyoto-pattern),
+
+        /* 円形装飾 */
+
+        radial-gradient(
+            circle at 82% 20%,
+            transparent 0 119px,
+            var(--kyoto-line) 120px 121px,
+            transparent 122px 139px,
+            var(--kyoto-line) 140px 141px,
+            transparent 142px
+        ),
+
+        /* 右上の光 */
+
+        radial-gradient(
+            ellipse at 85% 0%,
+            var(--kyoto-glow),
+            transparent 65%
+        ),
+
+        /* 左側の光 */
+
+        radial-gradient(
+            ellipse at 0% 40%,
+            var(--kyoto-glow),
+            transparent 55%
+        );
+
+    background-size:
+
+        100% var(--kyoto-height),
+        var(--kyoto-pattern-size),
+        100% var(--kyoto-height),
+        100% var(--kyoto-height),
+        100% var(--kyoto-height);
+
+    background-repeat:
+
+        no-repeat,
+        repeat,
+        no-repeat,
+        no-repeat,
+        no-repeat;
+
+    background-position:
+
+        top center,
+        top center,
+        top center,
+        top center,
+        top center;
+
+}
+
+
+/*==================================================
+03. PLAYERS
+
+    CRIMSON SPIRIT
+    紅蓮・青海波
+==================================================*/
+
+.kyoto-players {
+
+    --kyoto-accent: #e6002f;
+
+    --kyoto-glow:
+        rgba(230, 0, 47, 0.20);
+
+    --kyoto-line:
+        rgba(230, 0, 47, 0.09);
+
+    --kyoto-pattern-size:
+        64px 32px;
+
+    --kyoto-pattern:
+
+        radial-gradient(
+            circle at 50% 100%,
+            transparent 7px,
+            var(--kyoto-line) 8px,
+            transparent 9px 15px,
+            var(--kyoto-line) 16px,
+            transparent 17px 23px,
+            var(--kyoto-line) 24px,
+            transparent 25px 31px,
+            var(--kyoto-line) 32px,
+            transparent 33px
+        ),
+
+        radial-gradient(
+            circle at 0% 50%,
+            transparent 7px,
+            var(--kyoto-line) 8px,
+            transparent 9px 15px,
+            var(--kyoto-line) 16px,
+            transparent 17px 23px,
+            var(--kyoto-line) 24px,
+            transparent 25px
+        );
+
+}
+
+
+/*==================================================
+04. PLAYER
+
+    SILENT STRENGTH
+    墨・竹林
+==================================================*/
+
+.kyoto-player {
+
+    --kyoto-accent: #71875c;
+
+    --kyoto-glow:
+        rgba(85, 120, 60, 0.16);
+
+    --kyoto-line:
+        rgba(145, 165, 120, 0.07);
+
+    --kyoto-pattern-size:
+        140px 180px;
+
+    --kyoto-pattern:
+
+        repeating-linear-gradient(
+            94deg,
+            transparent 0px,
+            transparent 28px,
+            var(--kyoto-line) 29px,
+            var(--kyoto-line) 32px,
+            transparent 33px,
+            transparent 72px
+        );
+
+}
+
+
+/*==================================================
+05. NEWS
+
+    ANCIENT CITY, NEW ERA
+    京町家・格子
+==================================================*/
+
+.kyoto-news {
+
+    --kyoto-accent: #b66a42;
+
+    --kyoto-glow:
+        rgba(180, 65, 30, 0.17);
+
+    --kyoto-line:
+        rgba(190, 125, 85, 0.08);
+
+    --kyoto-pattern-size:
+        64px 64px;
+
+    --kyoto-pattern:
+
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 14px,
+            var(--kyoto-line) 15px,
+            var(--kyoto-line) 16px
+        ),
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 62px,
+            var(--kyoto-line) 63px,
+            var(--kyoto-line) 64px
+        );
+
+}
+
+
+/*==================================================
+06. SPONSORS
+
+    GOLDEN LEGACY
+    金箔・西陣織
+==================================================*/
+
+.kyoto-sponsors {
+
+    --kyoto-accent: #c4a46b;
+
+    --kyoto-glow:
+        rgba(196, 164, 107, 0.17);
+
+    --kyoto-line:
+        rgba(196, 164, 107, 0.09);
+
+    --kyoto-pattern-size:
+        48px 48px;
+
+    --kyoto-pattern:
+
+        repeating-linear-gradient(
+            45deg,
+            transparent 0px,
+            transparent 23px,
+            var(--kyoto-line) 24px,
+            transparent 25px,
+            transparent 47px,
+            var(--kyoto-line) 48px
+        ),
+
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0px,
+            transparent 23px,
+            var(--kyoto-line) 24px,
+            transparent 25px,
+            transparent 47px,
+            var(--kyoto-line) 48px
+        );
+
+}
+
+
+/*==================================================
+07. BACKGROUND LAYER SIZING
+
+    和柄のレイヤー数に合わせて調整
+==================================================*/
+
+.kyoto-players main,
+.kyoto-news main,
+.kyoto-sponsors main {
+
+    background-size:
+
+        100% var(--kyoto-height),
+        var(--kyoto-pattern-size),
+        var(--kyoto-pattern-size),
+        100% var(--kyoto-height),
+        100% var(--kyoto-height),
+        100% var(--kyoto-height);
+
+    background-repeat:
+
+        no-repeat,
+        repeat,
+        repeat,
+        no-repeat,
+        no-repeat,
+        no-repeat;
+
+}
+
+
+/*==================================================
+08. CINEMATIC ANIMATION
+==================================================*/
+
+@keyframes kyoto-ambient {
+
+    0%,
+    100% {
+
+        background-color: #111111;
+
+    }
+
+    50% {
+
+        background-color: #191416;
+
+    }
+
+}
+
+.kyoto-page main {
+
+    animation:
+        kyoto-ambient 14s ease-in-out infinite;
+
+}
+
+
+/*==================================================
+09. TABLET RESPONSIVE
+==================================================*/
+
+@media (max-width: 900px) {
+
+    .kyoto-page {
+
+        --kyoto-height: 650px;
+
+    }
+
+    .kyoto-players {
+
+        --kyoto-pattern-size: 48px 24px;
+
+    }
+
+    .kyoto-news {
+
+        --kyoto-pattern-size: 48px 48px;
+
+    }
+
+    .kyoto-sponsors {
+
+        --kyoto-pattern-size: 36px 36px;
+
+    }
+
+}
+
+
+/*==================================================
+10. MOBILE RESPONSIVE
+==================================================*/
+
+@media (max-width: 600px) {
+
+    .kyoto-page {
+
+        --kyoto-height: 500px;
+
+    }
+
+    .kyoto-page main {
+
+        animation: none;
+
+    }
+
+}
+
+
+/*==================================================
+11. ACCESSIBILITY
+==================================================*/
+
+@media (prefers-reduced-motion: reduce) {
+
+    .kyoto-page main {
+
+        animation: none;
+
+    }
+
+}
+
+
+/*==================================================
+
+    END OF KYOTO CINEMATIC
+
+    NIDMEGENT ESPORTS
+
+==================================================*/
+
+
+
+/*==================================================
+
+KYOTO CINEMATIC — WHITE EDITION
+
+PLAYERS / CRIMSON SPIRIT
+
+==================================================*/
+
+.kyoto-page.kyoto-players {
+
+    --kyoto-base: #ffffff;
+
+    --kyoto-accent: #e6002f;
+
+    --kyoto-glow: rgba(230, 0, 47, 0.10);
+
+    --kyoto-line: rgba(230, 0, 47, 0.09);
+
+    --kyoto-pattern-size: 80px 40px;
+
+    background-color: #ffffff;
+
+}
+
+
+/*==================================================
+01. FULL PAGE BACKGROUND
+==================================================*/
+
+.kyoto-players main {
+
+    position: relative;
+    isolation: isolate;
+
+    background-color: #ffffff;
+
+    background-image:
+
+        /* WHITE GRADIENT */
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.85),
+            rgba(255, 255, 255, 0.15) 50%,
+            rgba(255, 255, 255, 0.55)
+        ),
+
+        /* SEIGAIHA PATTERN */
+
+        var(--kyoto-pattern),
+
+        /* CRIMSON LIGHT */
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(230, 0, 47, 0.13),
+            transparent 65%
+        ),
+
+        radial-gradient(
+            ellipse at 0% 70%,
+            rgba(230, 0, 47, 0.07),
+            transparent 60%
+        );
+
+    background-size:
+
+        100% 100%,
+        var(--kyoto-pattern-size),
+        var(--kyoto-pattern-size),
+        100% 900px,
+        100% 1400px;
+
+    background-repeat:
+
+        no-repeat,
+        repeat,
+        repeat,
+        no-repeat,
+        repeat-y;
+
+    background-position:
+
+        center,
+        top left,
+        top left,
+        top right,
+        top left;
+
+    animation: none;
+
+}
+
+
+/*==================================================
+02. HERO CIRCLE DECORATION
+==================================================*/
+
+.kyoto-players .team-hero::before {
+
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    inset: auto;
+
+    top: 50%;
+    right: 8%;
+
+    width: 380px;
+    height: 380px;
+
+    border: 1px solid rgba(230, 0, 47, 0.20);
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(230, 0, 47, 0.05),
+        transparent 70%
+    );
+
+    box-shadow:
+
+        0 0 0 18px rgba(230, 0, 47, 0.025),
+
+        0 0 0 19px rgba(230, 0, 47, 0.08);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+
+}
+
+
+/*==================================================
+03. HERO TITLE
+==================================================*/
+
+.kyoto-players .team-hero__title {
+
+    color: #111111;
+
+    text-shadow: none;
+
+}
+
+.kyoto-players .team-hero__eyebrow {
+
+    color: #e6002f;
+
+}
+
+.kyoto-players .team-hero__line {
+
+    background: #e6002f;
+
+    box-shadow: none;
+
+}
+
+.kyoto-players .team-hero__subtitle {
+
+    color: #666666;
+
+}
+
+
+/*==================================================
+04. CONTENT BACKGROUND
+==================================================*/
+
+.kyoto-players .team-hero,
+.kyoto-players .players,
+.kyoto-players .join {
+
+    background: transparent;
+
+    color: #111111;
+
+}
+
+.kyoto-players .players::before {
+
+    color: rgba(230, 0, 47, 0.035);
+
+}
+
+.kyoto-players .players::after,
+.kyoto-players .team-hero::after {
+
+    display: none;
+
+}
+
+
+/*==================================================
+05. PLAYER FILTER
+==================================================*/
+
+.kyoto-players .player-filter {
+
+    border-bottom-color: rgba(0, 0, 0, 0.12);
+
+}
+
+.kyoto-players .filter-btn {
+
+    color: #777777;
+
+}
+
+.kyoto-players .filter-btn:hover,
+.kyoto-players .filter-btn.active {
+
+    color: #e6002f;
+
+}
+
+.kyoto-players .filter-btn::after {
+
+    background: #e6002f;
+
+}
+
+
+/*==================================================
+06. RESPONSIVE
+==================================================*/
+
+@media (max-width: 900px) {
+
+    .kyoto-page.kyoto-players {
+
+        --kyoto-pattern-size: 64px 32px;
+
+    }
+
+    .kyoto-players .team-hero::before {
+
+        width: 280px;
+        height: 280px;
+
+        right: 5%;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .kyoto-page.kyoto-players {
+
+        --kyoto-pattern-size: 48px 24px;
+
+        --kyoto-line: rgba(230, 0, 47, 0.07);
+
+    }
+
+    .kyoto-players .team-hero::before {
+
+        width: 200px;
+        height: 200px;
+
+        right: -40px;
+
+    }
+
+}
+
+
+/*==================================================
+
+END OF KYOTO CINEMATIC — WHITE EDITION
+
+==================================================*/
+
+/*==================================================
+
+KYOTO CINEMATIC — WHITE EDITION
+
+PLAYER / SILENT STRENGTH
+
+墨・竹林
+
+==================================================*/
+
+
+/*==================================================
+01. THEME SETTINGS
+==================================================*/
+
+.kyoto-page.kyoto-player {
+
+    --kyoto-base: #ffffff;
+
+    --kyoto-accent: #71875c;
+
+    --kyoto-glow: rgba(113, 135, 92, 0.12);
+
+    --kyoto-line: rgba(113, 135, 92, 0.10);
+
+    --kyoto-pattern-size: 120px 180px;
+
+    background-color: #ffffff;
+
+}
+
+
+/*==================================================
+02. BAMBOO PATTERN
+==================================================*/
+
+.kyoto-player {
+
+    --kyoto-pattern:
+
+        /* BAMBOO STEM */
+
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 18px,
+            var(--kyoto-line) 19px,
+            var(--kyoto-line) 21px,
+            transparent 22px,
+            transparent 26px,
+            var(--kyoto-line) 27px,
+            transparent 28px,
+            transparent 120px
+        ),
+
+        /* BAMBOO SHADOW */
+
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 75px,
+            rgba(113, 135, 92, 0.045) 76px,
+            rgba(113, 135, 92, 0.045) 82px,
+            transparent 83px,
+            transparent 120px
+        );
+
+}
+
+
+/*==================================================
+03. FULL PAGE BACKGROUND
+==================================================*/
+
+.kyoto-player main {
+
+    position: relative;
+
+    isolation: isolate;
+
+    background-color: #ffffff;
+
+    background-image:
+
+        /* WHITE LIGHT */
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.30),
+            rgba(255, 255, 255, 0.65) 50%,
+            rgba(255, 255, 255, 0.10)
+        ),
+
+        /* BAMBOO PATTERN */
+
+        var(--kyoto-pattern),
+
+        /* GREEN LIGHT */
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(113, 135, 92, 0.15),
+            transparent 70%
+        ),
+
+        /* SECONDARY LIGHT */
+
+        radial-gradient(
+            ellipse at 0% 70%,
+            rgba(113, 135, 92, 0.08),
+            transparent 60%
+        );
+
+    background-size:
+
+        100% 100%,
+        var(--kyoto-pattern-size),
+        var(--kyoto-pattern-size),
+        100% 900px,
+        100% 1400px;
+
+    background-repeat:
+
+        no-repeat,
+        repeat,
+        repeat,
+        no-repeat,
+        repeat-y;
+
+    background-position:
+
+        center,
+        top left,
+        top left,
+        top right,
+        top left;
+
+    animation: none;
+
+}
+
+
+/*==================================================
+04. PROFILE SECTION
+==================================================*/
+
+.kyoto-player .player-profile {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: transparent;
+
+    color: #111111;
+
+}
+
+.kyoto-player .player-profile .player-container {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+/*==================================================
+05. JAPANESE CIRCLE
+==================================================*/
+
+.kyoto-player .player-profile::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 30px;
+
+    right: 5%;
+
+    width: 420px;
+
+    height: 420px;
+
+    border: 1px solid rgba(113, 135, 92, 0.20);
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(113, 135, 92, 0.04),
+            transparent 70%
+        );
+
+    box-shadow:
+
+        0 0 0 18px rgba(113, 135, 92, 0.025),
+
+        0 0 0 19px rgba(113, 135, 92, 0.10);
+
+    pointer-events: none;
+
+}
+
+
+/*==================================================
+06. PLAYER INFORMATION
+==================================================*/
+
+.kyoto-player .player-name {
+
+    color: #111111;
+
+}
+
+.kyoto-player .player-role {
+
+    color: #e6002f;
+
+}
+
+.kyoto-player .player-basic span {
+
+    color: #666666;
+
+}
+
+.kyoto-player .player-description {
+
+    border-top-color: rgba(113, 135, 92, 0.25);
+
+}
+
+.kyoto-player .player-description p {
+
+    color: #111111;
+
+}
+
+
+/*==================================================
+07. RESULTS
+==================================================*/
+
+.kyoto-player .player-results {
+
+    position: relative;
+
+    background: transparent;
+
+    color: #111111;
+
+}
+
+.kyoto-player .player-results h2 {
+
+    color: #111111;
+
+}
+
+.kyoto-player .result-date,
+.kyoto-player .result-title,
+.kyoto-player .result-rank {
+
+    color: #111111;
+
+}
+
+.kyoto-player .result-item:hover .result-title {
+
+    color: #e6002f;
+
+}
+
+
+/*==================================================
+08. TABLET RESPONSIVE
+==================================================*/
+
+@media (max-width: 900px) {
+
+    .kyoto-page.kyoto-player {
+
+        --kyoto-pattern-size: 90px 140px;
+
+    }
+
+    .kyoto-player .player-profile::before {
+
+        width: 300px;
+
+        height: 300px;
+
+        right: 3%;
+
+    }
+
+}
+
+
+/*==================================================
+09. MOBILE RESPONSIVE
+==================================================*/
+
+@media (max-width: 600px) {
+
+    .kyoto-page.kyoto-player {
+
+        --kyoto-pattern-size: 72px 100px;
+
+        --kyoto-line: rgba(113, 135, 92, 0.07);
+
+    }
+
+    .kyoto-player .player-profile::before {
+
+        width: 220px;
+
+        height: 220px;
+
+        top: 20px;
+
+        right: -60px;
+
+    }
+
+}
+
+
+/*==================================================
+
+END OF PLAYER / SILENT STRENGTH
+
+KYOTO CINEMATIC — WHITE EDITION
+
+==================================================*/
+
+/*==================================================
+
+KYOTO CINEMATIC — WHITE EDITION
+
+NEWS / ANCIENT CITY, NEW ERA
+
+京町家・格子
+
+==================================================*/
+
+
+/*==================================================
+01. THEME SETTINGS
+==================================================*/
+
+.kyoto-page.kyoto-news {
+
+    --kyoto-base: #ffffff;
+
+    --kyoto-accent: #b66a42;
+
+    --kyoto-glow: rgba(182, 106, 66, 0.13);
+
+    --kyoto-line: rgba(182, 106, 66, 0.10);
+
+    --kyoto-pattern-size: 80px 96px;
+
+    background-color: #ffffff;
+
+}
+
+
+/*==================================================
+02. KYOMACHIYA LATTICE PATTERN
+==================================================*/
+
+.kyoto-news {
+
+    --kyoto-pattern:
+
+        /* VERTICAL LATTICE */
+
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 18px,
+            var(--kyoto-line) 18px,
+            var(--kyoto-line) 19px,
+            transparent 19px,
+            transparent 23px,
+            var(--kyoto-line) 23px,
+            var(--kyoto-line) 24px,
+            transparent 24px,
+            transparent 40px
+        ),
+
+        /* HORIZONTAL LATTICE */
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 90px,
+            var(--kyoto-line) 90px,
+            var(--kyoto-line) 91px,
+            transparent 91px,
+            transparent 95px,
+            var(--kyoto-line) 95px,
+            var(--kyoto-line) 96px
+        );
+
+}
+
+
+/*==================================================
+03. FULL PAGE BACKGROUND
+==================================================*/
+
+.kyoto-news main {
+
+    position: relative;
+
+    isolation: isolate;
+
+    background-color: #ffffff;
+
+    background-image:
+
+        /* WHITE LIGHT */
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.60),
+            rgba(255, 255, 255, 0.15) 50%,
+            rgba(255, 255, 255, 0.35)
+        ),
+
+        /* KYOMACHIYA PATTERN */
+
+        var(--kyoto-pattern),
+
+        /* PRIMARY LIGHT */
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(182, 106, 66, 0.18),
+            transparent 70%
+        ),
+
+        /* SECONDARY LIGHT */
+
+        radial-gradient(
+            ellipse at 0% 70%,
+            rgba(230, 0, 47, 0.055),
+            transparent 60%
+        );
+
+    background-size:
+
+        100% 100%,
+        var(--kyoto-pattern-size),
+        var(--kyoto-pattern-size),
+        100% 900px,
+        100% 1400px;
+
+    background-repeat:
+
+        no-repeat,
+        repeat,
+        repeat,
+        no-repeat,
+        repeat-y;
+
+    background-position:
+
+        center,
+        top left,
+        top left,
+        top right,
+        top left;
+
+    animation: none;
+
+}
+
+
+/*==================================================
+04. CONTENT BACKGROUND
+==================================================*/
+
+.kyoto-news .news-hero,
+.kyoto-news .news-page,
+.kyoto-news .join {
+
+    background: transparent;
+
+    color: #111111;
+
+}
+
+
+/*==================================================
+05. OLD BACKGROUND RESET
+==================================================*/
+
+.kyoto-news .news-hero::before,
+.kyoto-news .news-page::after {
+
+    display: none;
+
+}
+
+.kyoto-news .news-page::before {
+
+    color: rgba(182, 106, 66, 0.045);
+
+}
+
+
+/*==================================================
+06. JAPANESE CIRCLE
+==================================================*/
+
+.kyoto-news .news-hero::after {
+
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    inset: auto;
+
+    top: 50%;
+
+    right: 8%;
+
+    width: 380px;
+
+    height: 380px;
+
+    border: 1px solid rgba(182, 106, 66, 0.22);
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(182, 106, 66, 0.05),
+            transparent 70%
+        );
+
+    box-shadow:
+
+        0 0 0 18px rgba(182, 106, 66, 0.025),
+
+        0 0 0 19px rgba(182, 106, 66, 0.10);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+
+}
+
+
+/*==================================================
+07. HERO TITLE
+==================================================*/
+
+.kyoto-news .news-hero__title {
+
+    color: #111111;
+
+    text-shadow: none;
+
+}
+
+.kyoto-news .news-hero__eyebrow {
+
+    color: #e6002f;
+
+}
+
+.kyoto-news .news-hero__subtitle {
+
+    color: #666666;
+
+}
+
+.kyoto-news .news-hero__line {
+
+    background: #e6002f;
+
+    box-shadow: none;
+
+}
+
+
+/*==================================================
+08. NEWS FILTER
+==================================================*/
+
+.kyoto-news .news-filter {
+
+    border-bottom-color: rgba(0, 0, 0, 0.12);
+
+}
+
+.kyoto-news .news-filter__btn {
+
+    color: #777777;
+
+}
+
+.kyoto-news .news-filter__btn:hover,
+.kyoto-news .news-filter__btn.active {
+
+    color: #e6002f;
+
+}
+
+.kyoto-news .news-filter__btn::after {
+
+    background: #e6002f;
+
+}
+
+
+/*==================================================
+09. TABLET RESPONSIVE
+==================================================*/
+
+@media (max-width: 900px) {
+
+    .kyoto-page.kyoto-news {
+
+        --kyoto-pattern-size: 80px 96px;
+
+    }
+
+    .kyoto-news .news-hero::after {
+
+        width: 280px;
+
+        height: 280px;
+
+        right: 5%;
+
+    }
+
+}
+
+
+/*==================================================
+10. MOBILE RESPONSIVE
+==================================================*/
+
+@media (max-width: 600px) {
+
+    .kyoto-page.kyoto-news {
+
+        --kyoto-line: rgba(182, 106, 66, 0.07);
+
+    }
+
+    .kyoto-news .news-hero::after {
+
+        width: 200px;
+
+        height: 200px;
+
+        right: -40px;
+
+    }
+
+}
+
+
+/*==================================================
+
+END OF NEWS / ANCIENT CITY, NEW ERA
+
+KYOTO CINEMATIC — WHITE EDITION
+
+==================================================*/
+
+/*==================================================
+
+KYOTO CINEMATIC — WHITE EDITION
+
+SPONSORS / GOLDEN LEGACY
+
+金箔・西陣織
+
+==================================================*/
+
+
+/*==================================================
+01. THEME SETTINGS
+==================================================*/
+
+.kyoto-page.kyoto-sponsors {
+
+    --kyoto-base: #ffffff;
+
+    --kyoto-accent: #c4a46b;
+
+    --kyoto-glow: rgba(196, 164, 107, 0.18);
+
+    --kyoto-line: rgba(196, 164, 107, 0.14);
+
+    --kyoto-pattern-size: 64px 64px;
+
+    background-color: #ffffff;
+
+}
+
+
+/*==================================================
+02. NISHIJIN PATTERN
+==================================================*/
+
+.kyoto-sponsors {
+
+    --kyoto-pattern:
+
+        /* DIAMOND LINE */
+
+        repeating-linear-gradient(
+            45deg,
+            transparent 0px,
+            transparent 21px,
+            var(--kyoto-line) 21px,
+            var(--kyoto-line) 22px,
+            transparent 22px,
+            transparent 45.2548px
+        ),
+
+        /* REVERSE DIAMOND LINE */
+
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0px,
+            transparent 21px,
+            var(--kyoto-line) 21px,
+            var(--kyoto-line) 22px,
+            transparent 22px,
+            transparent 45.2548px
+        );
+
+}
+
+
+/*==================================================
+03. FULL PAGE BACKGROUND
+==================================================*/
+
+.kyoto-sponsors main {
+
+    position: relative;
+
+    isolation: isolate;
+
+    background-color: #ffffff;
+
+    background-image:
+
+        /* WHITE LIGHT */
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.60),
+            rgba(255, 255, 255, 0.10) 50%,
+            rgba(255, 255, 255, 0.35)
+        ),
+
+        /* NISHIJIN PATTERN */
+
+        var(--kyoto-pattern),
+
+        /* GOLDEN LIGHT */
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(196, 164, 107, 0.22),
+            transparent 70%
+        ),
+
+        /* SECONDARY LIGHT */
+
+        radial-gradient(
+            ellipse at 0% 70%,
+            rgba(196, 164, 107, 0.10),
+            transparent 60%
+        );
+
+    background-size:
+
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 900px,
+        100% 1400px;
+
+    background-repeat:
+
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        repeat-y;
+
+    background-position:
+
+        center,
+        top left,
+        top left,
+        top right,
+        top left;
+
+    animation: none;
+
+}
+
+
+/*==================================================
+04. CONTENT BACKGROUND
+==================================================*/
+
+.kyoto-sponsors .sponsor-hero,
+.kyoto-sponsors .sponsors,
+.kyoto-sponsors .partnership,
+.kyoto-sponsors .sponsorship,
+.kyoto-sponsors .join {
+
+    background: transparent;
+
+    color: #111111;
+
+}
+
+
+/*==================================================
+05. OLD BACKGROUND RESET
+==================================================*/
+
+.kyoto-sponsors .sponsor-hero::before {
+
+    display: none;
+
+}
+
+.kyoto-sponsors .sponsors::before {
+
+    color: rgba(196, 164, 107, 0.06);
+
+}
+
+
+/*==================================================
+06. GOLDEN CIRCLE
+==================================================*/
+
+.kyoto-sponsors .sponsor-hero::after {
+
+    content: "";
+
+    display: block;
+
+    position: absolute;
+
+    inset: auto;
+
+    top: 50%;
+
+    right: 8%;
+
+    width: 380px;
+
+    height: 380px;
+
+    border: 1px solid rgba(196, 164, 107, 0.35);
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(196, 164, 107, 0.08),
+            transparent 70%
+        );
+
+    box-shadow:
+
+        0 0 0 18px rgba(196, 164, 107, 0.035),
+
+        0 0 0 19px rgba(196, 164, 107, 0.16);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+
+}
+
+
+/*==================================================
+07. HERO TITLE
+==================================================*/
+
+.kyoto-sponsors .sponsor-hero__title {
+
+    color: #111111;
+
+    text-shadow: none;
+
+}
+
+.kyoto-sponsors .sponsor-hero__eyebrow {
+
+    color: #e6002f;
+
+}
+
+.kyoto-sponsors .sponsor-hero__subtitle {
+
+    color: #666666;
+
+}
+
+.kyoto-sponsors .sponsor-hero__line {
+
+    background: #e6002f;
+
+    box-shadow: none;
+
+}
+
+
+/*==================================================
+08. SECTION TITLE
+==================================================*/
+
+.kyoto-sponsors main .section-title {
+
+    color: #111111;
+
+}
+
+.kyoto-sponsors main .section-number {
+
+    color: #e6002f;
+
+}
+
+
+/*==================================================
+09. SPONSOR CARD
+==================================================*/
+
+.kyoto-sponsors .sponsor-card {
+
+    background: #ffffff;
+
+    border-color: rgba(196, 164, 107, 0.25);
+
+}
+
+.kyoto-sponsors .sponsor-card:hover {
+
+    border-color: rgba(196, 164, 107, 0.65);
+
+    box-shadow:
+
+        0 25px 60px rgba(120, 95, 45, 0.10),
+
+        0 0 0 1px rgba(196, 164, 107, 0.10);
+
+}
+
+.kyoto-sponsors .sponsor-card::before {
+
+    color: rgba(196, 164, 107, 0.06);
+
+}
+
+
+/*==================================================
+10. TABLET RESPONSIVE
+==================================================*/
+
+@media (max-width: 900px) {
+
+    .kyoto-sponsors .sponsor-hero::after {
+
+        width: 280px;
+
+        height: 280px;
+
+        right: 5%;
+
+    }
+
+}
+
+
+/*==================================================
+11. MOBILE RESPONSIVE
+==================================================*/
+
+@media (max-width: 600px) {
+
+    .kyoto-page.kyoto-sponsors {
+
+        --kyoto-line: rgba(196, 164, 107, 0.09);
+
+    }
+
+    .kyoto-sponsors {
+
+        --kyoto-pattern:
+
+            repeating-linear-gradient(
+                45deg,
+                transparent 0px,
+                transparent 15px,
+                var(--kyoto-line) 15px,
+                var(--kyoto-line) 16px,
+                transparent 16px,
+                transparent 32px
+            ),
+
+            repeating-linear-gradient(
+                -45deg,
+                transparent 0px,
+                transparent 15px,
+                var(--kyoto-line) 15px,
+                var(--kyoto-line) 16px,
+                transparent 16px,
+                transparent 32px
+            );
+
+    }
+
+    .kyoto-sponsors .sponsor-hero::after {
+
+        width: 200px;
+
+        height: 200px;
+
+        right: -40px;
+
+    }
+
+}
+
+
+/*==================================================
+
+END OF SPONSORS / GOLDEN LEGACY
+
+KYOTO CINEMATIC — WHITE EDITION
+
+==================================================*/
+
+/*==================================================
+
+KYOTO CINEMATIC — WHITE EDITION
+
+NEWS ARTICLE / ANCIENT CITY, NEW ERA
+
+京町家・格子
+
+==================================================*/
+
+
+/*==================================================
+01. THEME SETTINGS
+==================================================*/
+
+main.article-page {
+
+    --kyoto-article-base: #ffffff;
+
+    --kyoto-article-accent: #b66a42;
+
+    --kyoto-article-line: rgba(182, 106, 66, 0.10);
+
+    --kyoto-article-glow: rgba(182, 106, 66, 0.18);
+
+}
+
+
+/*==================================================
+02. FULL PAGE BACKGROUND
+==================================================*/
+
+main.article-page {
+
+    position: relative;
+
+    isolation: isolate;
+
+    background-color: var(--kyoto-article-base);
+
+    background-image:
+
+        /* WHITE LIGHT */
+
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.60),
+            rgba(255, 255, 255, 0.15) 50%,
+            rgba(255, 255, 255, 0.35)
+        ),
+
+        /* VERTICAL LATTICE */
+
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 18px,
+            var(--kyoto-article-line) 18px,
+            var(--kyoto-article-line) 19px,
+            transparent 19px,
+            transparent 23px,
+            var(--kyoto-article-line) 23px,
+            var(--kyoto-article-line) 24px,
+            transparent 24px,
+            transparent 40px
+        ),
+
+        /* HORIZONTAL LATTICE */
+
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 90px,
+            var(--kyoto-article-line) 90px,
+            var(--kyoto-article-line) 91px,
+            transparent 91px,
+            transparent 95px,
+            var(--kyoto-article-line) 95px,
+            var(--kyoto-article-line) 96px
+        ),
+
+        /* PRIMARY LIGHT */
+
+        radial-gradient(
+            ellipse at 100% 0%,
+            var(--kyoto-article-glow),
+            transparent 70%
+        ),
+
+        /* SECONDARY LIGHT */
+
+        radial-gradient(
+            ellipse at 0% 70%,
+            rgba(230, 0, 47, 0.055),
+            transparent 60%
+        );
+
+    background-size:
+
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 900px,
+        100% 1400px;
+
+    background-repeat:
+
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        no-repeat,
+        repeat-y;
+
+    background-position:
+
+        center,
+        top left,
+        top left,
+        top right,
+        top left;
+
+}
+
+
+/*==================================================
+03. CONTENT BACKGROUND
+==================================================*/
+
+.article-page .article-hero,
+.article-page .article-content,
+.article-page .article-navigation {
+
+    background: transparent;
+
+    color: #111111;
+
+}
+
+
+/*==================================================
+04. OLD BACKGROUND RESET
+==================================================*/
+
+.article-page .article-hero::before {
+
+    display: none;
+
+}
+
+
+/*==================================================
+05. JAPANESE CIRCLE
+==================================================*/
+
+.article-page .article-hero {
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.article-page .article-hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+
+    right: 8%;
+
+    width: 380px;
+
+    height: 380px;
+
+    border: 1px solid rgba(182, 106, 66, 0.22);
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            circle,
+            rgba(182, 106, 66, 0.05),
+            transparent 70%
+        );
+
+    box-shadow:
+
+        0 0 0 18px rgba(182, 106, 66, 0.025),
+
+        0 0 0 19px rgba(182, 106, 66, 0.10);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+
+    z-index: 0;
+
+}
+
+.article-page .article-hero__inner {
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+
+/*==================================================
+06. ARTICLE TITLE
+==================================================*/
+
+.article-page .article-title {
+
+    color: #111111;
+
+    text-shadow: none;
+
+}
+
+.article-page .article-lead {
+
+    color: #666666;
+
+}
+
+.article-page .article-line {
+
+    background: #e6002f;
+
+    box-shadow: none;
+
+}
+
+
+/*==================================================
+07. ARTICLE BODY
+==================================================*/
+
+.article-page .article-body {
+
+    background: rgba(255, 255, 255, 0.90);
+
+    padding: clamp(20px, 3vw, 40px);
+
+    border: 1px solid rgba(182, 106, 66, 0.12);
+
+    border-radius: 8px;
+
+    box-sizing: border-box;
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+
+}
+
+.article-page .article-body p {
+
+    color: #333333;
+
+}
+
+.article-page .article-body h2 {
+
+    color: #111111;
+
+    border-left-color: #e6002f;
+
+}
+
+
+/*==================================================
+08. ARTICLE IMAGE
+==================================================*/
+
+.article-page .article-image__placeholder {
+
+    background:
+
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(182, 106, 66, 0.12),
+            transparent 65%
+        ),
+
+        #faf8f5;
+
+}
+
+
+/*==================================================
+09. ARTICLE SIDEBAR
+==================================================*/
+
+.article-page .article-sidebar {
+
+    background: rgba(255, 255, 255, 0.75);
+
+    padding: 20px;
+
+    border: 1px solid rgba(182, 106, 66, 0.12);
+
+    border-radius: 8px;
+
+    box-sizing: border-box;
+
+    min-width: 0;
+
+    align-self: start;
+
+}
+
+
+/*==================================================
+10. ARTICLE NAVIGATION
+==================================================*/
+
+.article-page .article-navigation {
+
+    border-top-color: rgba(182, 106, 66, 0.20);
+
+}
+
+.article-page .article-nav {
+
+    background: rgba(255, 255, 255, 0.55);
+
+}
+
+.article-page .article-nav:hover {
+
+    background: rgba(182, 106, 66, 0.08);
+
+}
+
+.article-page .article-nav--prev,
+.article-page .article-nav--next {
+
+    border-color: rgba(182, 106, 66, 0.15);
+
+}
+
+.article-page .article-nav:hover strong {
+
+    color: #e6002f;
+
+}
+
+
+/*==================================================
+11. TABLET RESPONSIVE
+==================================================*/
+
+@media (max-width: 900px) {
+
+    .article-page .article-hero::after {
+
+        width: 280px;
+
+        height: 280px;
+
+        right: 5%;
+
+    }
+
+}
+
+
+/*==================================================
+12. MOBILE RESPONSIVE
+==================================================*/
+
+@media (max-width: 600px) {
+
+    main.article-page {
+
+        --kyoto-article-line:
+            rgba(182, 106, 66, 0.07);
+
+    }
+
+    .article-page .article-hero::after {
+
+        width: 200px;
+
+        height: 200px;
+
+        right: -40px;
+
+    }
+
+    .article-page .article-body {
+
+        padding: 16px;
+
+        border-radius: 5px;
+
+    }
+
+    .article-page .article-sidebar {
+
+        padding: 16px;
+
+        border-radius: 5px;
+
+    }
+
+}
+
+
+/*==================================================
+
+END OF NEWS ARTICLE
+
+KYOTO CINEMATIC — WHITE EDITION
+
+==================================================*/
+
+
+/*==================================================
+12. EVENTS — VERMILION / SEIGAIHA
+==================================================*/
+.kyoto-events {
+    --kyoto-accent: #e6002f;
+    --kyoto-glow: rgba(230, 0, 47, 0.18);
+    --kyoto-line: rgba(230, 0, 47, 0.10);
+    --kyoto-pattern-size: 56px 28px;
+    --kyoto-pattern:
+        radial-gradient(circle at 50% 100%, transparent 0 13px, var(--kyoto-line) 13.5px 14.5px, transparent 15px 27px);
+}
+.kyoto-events main {
+    color: #f5f5f5;
+}

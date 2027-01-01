@@ -1,0 +1,1372 @@
+/* ==================================================
+   NIDMEGENT ESPORTS
+   RECRUIT PAGE
+================================================== */
+
+
+/* ==================================================
+   01. ROOT
+================================================== */
+
+:root{
+    --recruit-red:#e6002f;
+    --recruit-red-dark:#b80025;
+
+    --recruit-black:#111111;
+    --recruit-white:#ffffff;
+
+    --recruit-bg:#f5f5f3;
+    --recruit-gray:#707070;
+    --recruit-light:#eeeeec;
+
+    --recruit-line:#dededb;
+
+    --recruit-header:78px;
+
+    --recruit-container:1380px;
+
+    --recruit-ease:cubic-bezier(.16,1,.3,1);
+}
+
+
+/* ==================================================
+   02. RESET
+================================================== */
+
+.recruit-page *,
+.recruit-page *::before,
+.recruit-page *::after{
+    box-sizing:border-box;
+}
+
+.recruit-page{
+    margin:0;
+    padding:0;
+
+    background:var(--recruit-bg);
+    color:var(--recruit-black);
+
+    font-family:
+        "Inter",
+        "Noto Sans JP",
+        sans-serif;
+
+    overflow-x:hidden;
+}
+
+.recruit-page a{
+    color:inherit;
+    text-decoration:none;
+}
+
+.recruit-page img{
+    display:block;
+    max-width:100%;
+}
+
+.recruit-page ul{
+    margin:0;
+    padding:0;
+
+    list-style:none;
+}
+
+
+/* ==================================================
+   03. COMMON CONTAINER
+================================================== */
+
+.recruit-container{
+    width:min(
+        var(--recruit-container),
+        90%
+    );
+
+    margin-inline:auto;
+}
+
+.section-index{
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+    margin-bottom:55px;
+
+    font-size:.7rem;
+    font-weight:800;
+
+    letter-spacing:.16em;
+}
+
+.section-index span:first-child{
+    color:var(--recruit-red);
+}
+
+.section-index span:last-child{
+    color:#777;
+}
+
+.section-index::after{
+    content:"";
+
+    width:45px;
+    height:1px;
+
+    background:var(--recruit-line);
+}
+
+/* ==================================================
+   06. HERO
+================================================== */
+
+.join-hero{
+    position:relative;
+
+    min-height:100vh;
+
+    display:flex;
+    align-items:center;
+
+    padding:
+        calc(var(--recruit-header) + 80px)
+        0
+        90px;
+
+    background:#f5f5f3;
+
+    overflow:hidden;
+}
+
+
+/* GRID */
+
+.join-hero::before{
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background-image:
+        linear-gradient(
+            rgba(0,0,0,.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.035) 1px,
+            transparent 1px
+        );
+
+    background-size:50px 50px;
+
+    mask-image:
+        linear-gradient(
+            to right,
+            black,
+            transparent
+        );
+
+    pointer-events:none;
+}
+
+
+/* RED BAR */
+
+.join-hero::after{
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    right:0;
+
+    width:38%;
+    height:5px;
+
+    background:var(--recruit-red);
+}
+
+
+/* NUMBER */
+
+.join-hero__number{
+    position:absolute;
+
+    top:120px;
+    right:6%;
+
+    color:rgba(0,0,0,.045);
+
+    font-size:18rem;
+
+    font-weight:950;
+
+    line-height:1;
+
+    letter-spacing:-.1em;
+
+    user-select:none;
+}
+
+
+/* CONTENT */
+
+.join-hero__content{
+    position:relative;
+
+    z-index:2;
+
+    max-width:1000px;
+}
+
+.join-label{
+    display:inline-flex;
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:28px;
+
+    color:var(--recruit-red);
+
+    font-size:.7rem;
+    font-weight:900;
+
+    letter-spacing:.2em;
+}
+
+.join-label::before{
+    content:"";
+
+    width:30px;
+    height:2px;
+
+    background:var(--recruit-red);
+}
+
+.join-hero h1{
+    margin:0;
+
+    font-size:
+        clamp(
+            4.5rem,
+            11vw,
+            10rem
+        );
+
+    line-height:.82;
+
+    font-weight:950;
+
+    letter-spacing:-.08em;
+}
+
+.join-hero h1 span{
+    color:var(--recruit-red);
+}
+
+.join-hero p{
+    margin:35px 0 0;
+
+    font-size:1.1rem;
+
+    font-weight:700;
+
+    letter-spacing:.05em;
+}
+
+
+/* BOTTOM */
+
+.join-hero__bottom{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    margin-top:70px;
+
+    color:#777;
+
+    font-size:.65rem;
+    font-weight:800;
+
+    letter-spacing:.18em;
+}
+
+.join-hero__bottom i{
+    color:var(--recruit-red);
+
+    font-size:1rem;
+
+    animation:
+        heroArrow 1.8s ease-in-out infinite;
+}
+
+@keyframes heroArrow{
+
+    0%,
+    100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(6px);
+    }
+
+}
+
+
+/* SIDE TEXT */
+
+.join-hero__side{
+    position:absolute;
+
+    right:-25px;
+    bottom:70px;
+
+    writing-mode:vertical-rl;
+
+    color:rgba(0,0,0,.08);
+
+    font-size:.65rem;
+    font-weight:900;
+
+    letter-spacing:.3em;
+}
+
+
+/* ==================================================
+   07. INTRO
+================================================== */
+
+.join-intro{
+    padding:140px 0;
+
+    background:#fff;
+}
+
+.join-intro__layout{
+    display:grid;
+
+    grid-template-columns:
+        .8fr
+        1.2fr;
+
+    gap:100px;
+}
+
+.join-intro__title h2{
+    margin:0;
+
+    font-size:
+        clamp(
+            3rem,
+            6vw,
+            6rem
+        );
+
+    line-height:.85;
+
+    letter-spacing:-.07em;
+}
+
+.join-intro__title h2 span{
+    color:var(--recruit-red);
+}
+
+.join-intro__text{
+    max-width:720px;
+}
+
+.join-intro__text p{
+    margin:0 0 22px;
+
+    color:#666;
+
+    font-size:.9rem;
+
+    line-height:2;
+}
+
+.join-intro__text p.large{
+    margin-bottom:30px;
+
+    color:#111;
+
+    font-size:
+        clamp(
+            1.15rem,
+            2vw,
+            1.45rem
+        );
+
+    font-weight:700;
+
+    line-height:1.7;
+}
+
+
+/* ==================================================
+   08. ROLES
+================================================== */
+
+.roles-section{
+    padding:140px 0;
+
+    background:#f5f5f3;
+}
+
+.roles-heading{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+
+    gap:50px;
+
+    margin-bottom:60px;
+}
+
+.roles-heading h2{
+    margin:0;
+
+    font-size:
+        clamp(
+            3rem,
+            6vw,
+            6rem
+        );
+
+    line-height:.85;
+
+    letter-spacing:-.07em;
+}
+
+.roles-heading h2 span{
+    color:var(--recruit-red);
+}
+
+.roles-heading p{
+    max-width:420px;
+
+    margin:0;
+
+    color:#777;
+
+    font-size:.85rem;
+
+    line-height:1.9;
+}
+
+
+/* ==================================================
+   ROLE LIST
+================================================== */
+
+.role-list{
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+    gap:18px;
+}
+
+
+/* ==================================================
+   ROLE ITEM
+================================================== */
+
+.role-item{
+    position:relative;
+
+    min-height:440px;
+
+    display:grid;
+
+    grid-template-columns:70px 1fr;
+
+    background:#fff;
+
+    border:1px solid var(--recruit-line);
+
+    overflow:hidden;
+
+    opacity:0;
+
+    transform:translateY(35px);
+
+    transition:
+        opacity .7s ease,
+        transform .7s var(--recruit-ease),
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+.role-item.show{
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+.role-item:hover{
+    border-color:var(--recruit-red);
+
+    box-shadow:
+        0 25px 60px rgba(0,0,0,.08);
+
+    transform:translateY(-5px);
+}
+
+
+/* RED VARIANT */
+
+.role-item--red{
+    background:#111;
+
+    color:#fff;
+
+    border-color:#111;
+}
+
+.role-item--red .role-item__top{
+    border-color:rgba(255,255,255,.14);
+}
+
+.role-item--red .role-item__number{
+    border-color:rgba(255,255,255,.14);
+}
+
+.role-item--red .role-details{
+    border-color:rgba(255,255,255,.14);
+}
+
+.role-item--red .role-details strong{
+    color:#fff;
+}
+
+.role-item--red .role-details li{
+    color:#aaa;
+}
+
+.role-item--red .role-item__main > p{
+    color:#aaa;
+}
+
+
+/* NUMBER */
+
+.role-item__number{
+    display:flex;
+
+    align-items:flex-start;
+    justify-content:center;
+
+    padding-top:35px;
+
+    border-right:1px solid var(--recruit-line);
+
+    color:var(--recruit-red);
+
+    font-size:.7rem;
+    font-weight:900;
+
+    letter-spacing:.1em;
+}
+
+
+/* MAIN */
+
+.role-item__main{
+    padding:32px;
+
+    display:flex;
+    flex-direction:column;
+}
+
+
+/* TOP */
+
+.role-item__top{
+    display:flex;
+
+    align-items:center;
+    justify-content:space-between;
+
+    padding-bottom:20px;
+
+    border-bottom:1px solid var(--recruit-line);
+}
+
+.role-item__top span{
+    color:var(--recruit-red);
+
+    font-size:.62rem;
+    font-weight:900;
+
+    letter-spacing:.16em;
+}
+
+.role-item__top i{
+    color:var(--recruit-red);
+
+    font-size:1.15rem;
+
+    transition:
+        transform .35s var(--recruit-ease);
+}
+
+.role-item:hover .role-item__top i{
+    transform:
+        translate(5px,-5px);
+}
+
+
+/* TITLE */
+
+.role-item h3{
+    margin:30px 0 18px;
+
+    font-size:
+        clamp(
+            2rem,
+            3vw,
+            3.2rem
+        );
+
+    line-height:.9;
+
+    letter-spacing:-.06em;
+}
+
+.role-item > .role-item__main > p{
+    margin:0 0 25px;
+
+    color:#777;
+
+    font-size:.8rem;
+
+    line-height:1.8;
+}
+
+
+/* DETAILS */
+
+.role-details{
+    margin-top:auto;
+
+    padding-top:22px;
+
+    border-top:1px solid var(--recruit-line);
+}
+
+.role-details strong{
+    display:block;
+
+    margin-bottom:10px;
+
+    color:#222;
+
+    font-size:.62rem;
+    font-weight:900;
+
+    letter-spacing:.13em;
+}
+
+.role-details ul{
+    margin-bottom:20px;
+}
+
+.role-details li{
+    position:relative;
+
+    padding-left:15px;
+
+    margin-bottom:7px;
+
+    color:#777;
+
+    font-size:.7rem;
+
+    line-height:1.65;
+}
+
+.role-details li::before{
+    content:"";
+
+    position:absolute;
+
+    left:0;
+    top:.65em;
+
+    width:4px;
+    height:4px;
+
+    background:var(--recruit-red);
+}
+
+
+/* ==================================================
+   09. PROCESS
+================================================== */
+
+.process-section{
+    padding:140px 0;
+
+    background:#fff;
+}
+
+.process-heading{
+    margin-bottom:75px;
+}
+
+.process-heading h2{
+    margin:0;
+
+    font-size:
+        clamp(
+            3rem,
+            6vw,
+            6rem
+        );
+
+    line-height:.84;
+
+    letter-spacing:-.07em;
+}
+
+.process-heading h2 span{
+    color:var(--recruit-red);
+}
+
+
+/* PROCESS LINE */
+
+.process-line{
+    position:relative;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:1px;
+
+    background:var(--recruit-line);
+
+    border:1px solid var(--recruit-line);
+}
+
+.process-line::before{
+    content:"";
+
+    position:absolute;
+
+    left:10%;
+    right:10%;
+    top:66px;
+
+    height:1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--recruit-red),
+            var(--recruit-line)
+        );
+
+    z-index:0;
+}
+
+
+/* STEP */
+
+.process-step{
+    position:relative;
+
+    min-height:330px;
+
+    padding:35px;
+
+    background:#fff;
+
+    z-index:1;
+
+    opacity:0;
+
+    transform:translateY(30px);
+
+    transition:
+        opacity .7s ease,
+        transform .7s var(--recruit-ease);
+}
+
+.process-step.show{
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+.process-step > span{
+    display:block;
+
+    margin-bottom:32px;
+
+    color:var(--recruit-red);
+
+    font-size:.7rem;
+    font-weight:900;
+
+    letter-spacing:.15em;
+}
+
+.process-step > i{
+    display:flex;
+
+    width:64px;
+    height:64px;
+
+    align-items:center;
+    justify-content:center;
+
+    margin-bottom:35px;
+
+    background:#111;
+
+    color:#fff;
+
+    font-size:1.3rem;
+}
+
+.process-step h3{
+    margin:0 0 12px;
+
+    font-size:1.4rem;
+
+    letter-spacing:.02em;
+}
+
+.process-step p{
+    max-width:300px;
+
+    margin:0;
+
+    color:#777;
+
+    font-size:.78rem;
+
+    line-height:1.9;
+}
+
+
+/* ==================================================
+   10. FINAL JOIN
+================================================== */
+
+.final-join{
+    position:relative;
+
+    padding:130px 0;
+
+    background:#111;
+
+    color:#fff;
+
+    overflow:hidden;
+}
+
+.final-join__bg{
+    position:absolute;
+
+    right:-30px;
+    bottom:-70px;
+
+    color:rgba(255,255,255,.035);
+
+    font-size:
+        clamp(
+            12rem,
+            30vw,
+            30rem
+        );
+
+    font-weight:950;
+
+    line-height:.7;
+
+    letter-spacing:-.1em;
+
+    user-select:none;
+}
+
+.final-join__content{
+    position:relative;
+
+    z-index:2;
+}
+
+.final-join__content > span{
+    display:block;
+
+    margin-bottom:25px;
+
+    color:var(--recruit-red);
+
+    font-size:.7rem;
+    font-weight:900;
+
+    letter-spacing:.2em;
+}
+
+.final-join h2{
+    margin:0;
+
+    font-size:
+        clamp(
+            5rem,
+            13vw,
+            12rem
+        );
+
+    line-height:.75;
+
+    letter-spacing:-.09em;
+}
+
+.final-join p{
+    margin:35px 0 40px;
+
+    color:#aaa;
+
+    font-size:1rem;
+}
+
+
+/* BUTTONS */
+
+.final-join__buttons{
+    display:flex;
+
+    gap:12px;
+}
+
+.final-button{
+    display:inline-flex;
+
+    align-items:center;
+    justify-content:center;
+
+    gap:20px;
+
+    min-width:190px;
+
+    padding:18px 24px;
+
+    border:1px solid rgba(255,255,255,.25);
+
+    font-size:.7rem;
+    font-weight:900;
+
+    letter-spacing:.08em;
+
+    transition:
+        background .35s ease,
+        color .35s ease,
+        border-color .35s ease,
+        transform .35s var(--recruit-ease);
+}
+
+.final-button:hover{
+    transform:translateY(-4px);
+}
+
+.final-button--main{
+    background:var(--recruit-red);
+
+    border-color:var(--recruit-red);
+
+    color:#fff;
+}
+
+.final-button--main:hover{
+    background:#fff;
+
+    border-color:#fff;
+
+    color:#111;
+}
+
+.final-button--sub{
+    background:transparent;
+
+    color:#fff;
+}
+
+.final-button--sub:hover{
+    background:#fff;
+
+    border-color:#fff;
+
+    color:#111;
+}
+
+
+/* ==================================================
+   11. REVEAL
+================================================== */
+
+.reveal{
+    opacity:0;
+
+    transform:translateY(35px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s var(--recruit-ease);
+}
+
+.reveal.show{
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+
+/* ==================================================
+   13. TABLET
+================================================== */
+
+@media(max-width:1100px){
+
+    .join-intro__layout{
+        grid-template-columns:1fr;
+
+        gap:50px;
+    }
+
+    .roles-heading{
+        display:block;
+    }
+
+    .roles-heading p{
+        margin-top:25px;
+    }
+
+    .role-list{
+        grid-template-columns:1fr;
+    }
+
+}
+
+
+/* ==================================================
+   14. MOBILE
+================================================== */
+
+@media(max-width:900px){
+
+    .join-hero{
+        min-height:auto;
+
+        padding-top:145px;
+        padding-bottom:80px;
+    }
+
+    .join-hero__number{
+        top:100px;
+
+        right:-20px;
+
+        font-size:12rem;
+    }
+
+    .process-line{
+        grid-template-columns:1fr;
+    }
+
+    .process-line::before{
+        display:none;
+    }
+
+    .process-step{
+        min-height:260px;
+
+        border-bottom:1px solid var(--recruit-line);
+    }
+
+    .process-step:last-child{
+        border-bottom:0;
+    }
+
+}
+
+
+/* ==================================================
+   15. SMALL MOBILE
+================================================== */
+
+@media(max-width:600px){
+
+    :root{
+        --recruit-header:70px;
+    }
+
+    .recruit-container{
+        width:90%;
+    }
+
+    .join-hero{
+        padding-top:120px;
+        padding-bottom:70px;
+    }
+
+    .join-hero h1{
+        font-size:
+            clamp(
+                3.5rem,
+                19vw,
+                5.5rem
+            );
+    }
+
+    .join-hero p{
+        font-size:.9rem;
+    }
+
+    .join-hero__bottom{
+        margin-top:55px;
+    }
+
+    .join-hero__side{
+        display:none;
+    }
+
+    .join-intro,
+    .roles-section,
+    .process-section{
+        padding:90px 0;
+    }
+
+    .section-index{
+        margin-bottom:40px;
+    }
+
+    .join-intro__title h2,
+    .roles-heading h2,
+    .process-heading h2{
+        font-size:3.4rem;
+    }
+
+    .role-item{
+        grid-template-columns:52px 1fr;
+
+        min-height:auto;
+    }
+
+    .role-item__number{
+        padding-top:27px;
+    }
+
+    .role-item__main{
+        padding:26px 22px;
+    }
+
+    .role-item h3{
+        font-size:2.2rem;
+    }
+
+    .role-details li{
+        font-size:.68rem;
+    }
+
+    .process-step{
+        padding:28px;
+    }
+
+    .final-join{
+        padding:90px 0;
+    }
+
+    .final-join h2{
+        font-size:5.5rem;
+    }
+
+    .final-join__buttons{
+        flex-direction:column;
+
+        width:100%;
+    }
+
+    .final-button{
+        width:100%;
+    }
+
+}
+
+
+/* ==================================================
+   16. VERY SMALL
+================================================== */
+
+@media(max-width:400px){
+
+    .recruit-container{
+        width:92%;
+    }
+
+    .join-hero h1{
+        font-size:3.2rem;
+    }
+
+    .role-item__main{
+        padding:24px 18px;
+    }
+
+    .role-item h3{
+        font-size:1.9rem;
+    }
+
+    .final-join h2{
+        font-size:4.5rem;
+    }
+
+}
+
+
+/* ==================================================
+   17. REDUCED MOTION
+================================================== */
+
+@media(prefers-reduced-motion:reduce){
+
+    .recruit-page *,
+    .recruit-page *::before,
+    .recruit-page *::after{
+        animation:none !important;
+
+        transition:none !important;
+    }
+
+    .reveal,
+    .role-item,
+    .process-step{
+        opacity:1 !important;
+
+        transform:none !important;
+    }
+
+}
+
+/*==================================================
+COMMON HEADER & FOOTER
+==================================================*/
+
+.recruit-page .nd-header {
+    background: var(--nd-black);
+    color: var(--nd-white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+}
+
+/* NAVIGATION */
+
+.recruit-page .nd-nav a,
+.recruit-page .nd-footer__menu a {
+    color: var(--nd-white);
+}
+
+.recruit-page .nd-nav a:hover,
+.recruit-page .nd-nav a.is-current,
+.recruit-page .nd-footer__menu a:hover {
+    color: var(--nd-red);
+}
+
+/* LOGO SIZE */
+
+.recruit-page .nd-logo img,
+.recruit-page .nd-footer__brand img {
+    width: auto;
+}
+
+/* LOGO ANIMATION DISABLE */
+
+.recruit-page .nd-logo,
+.recruit-page .nd-logo img,
+.recruit-page .nd-footer__brand a,
+.recruit-page .nd-footer__brand img {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    cursor: pointer;
+}
+
+/*==================================================
+18. RESPONSIVE OVERFLOW FIX
+==================================================*/
+
+@media (max-width: 1100px) {
+
+    .recruit-page .join-intro__layout,
+    .recruit-page .role-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .recruit-page .recruit-container {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .recruit-page .process-line {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .recruit-page .join-intro__title,
+    .recruit-page .join-intro__text,
+    .recruit-page .role-item,
+    .recruit-page .role-item__main,
+    .recruit-page .process-step {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .recruit-page .role-item h3,
+    .recruit-page .role-item p,
+    .recruit-page .role-details,
+    .recruit-page .process-step h3,
+    .recruit-page .process-step p {
+        overflow-wrap: anywhere;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .recruit-page .role-item {
+        grid-template-columns: 52px minmax(0, 1fr);
+    }
+
+    .recruit-page .join-intro__title h2,
+    .recruit-page .roles-heading h2,
+    .recruit-page .process-heading h2 {
+        font-size: clamp(2rem, 10vw, 3.4rem);
+        overflow-wrap: anywhere;
+    }
+
+    .recruit-page .role-item h3 {
+        font-size: clamp(1.3rem, 6vw, 2.2rem);
+    }
+
+    .recruit-page .final-button {
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+}

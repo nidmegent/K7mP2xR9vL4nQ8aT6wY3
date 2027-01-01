@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RecruitForm | Nidmegent Esports</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="recruit-form.css">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<!--==================================================
+COMMON HEADER
+==================================================-->
+
+<div id="site-header"></div>
+<!--=================================================
+CONTACT HERO
+==================================================-->
+<main>
+<section class="contact-hero">
+<div class="container">
+<div class="contact-hero__content">
+<span class="contact-hero__eyebrow">NIDMEGENT ESPORTS</span>
+<h1 class="contact-hero__title">RECRUIT FORMS</h1>
+<div class="contact-hero__line"></div>
+</div>
+</div>
+</section>
+<!--==================================================
+CONTACT FORM
+==================================================-->
+<section class="contact-form-section">
+<div class="container">
+<div class="contact-form-header">
+<div>
+<span class="section-number">01</span>
+<h2>SEND FORM</h2>
+</div>
+<p>RECRUIT FORM</p>
+</div>
+<form class="contact-form" id="contactForm">
+<!-- NAME -->
+<div class="form-group">
+<label for="name">NAME / 活動名
+<span>REQUIRED</span>
+</label>
+<input type="text" id="name" name="name" placeholder="Your Name" required>
+</div>
+<!-- EMAIL -->
+<div class="form-group">
+<label for="email">MAIL / メールアドレス
+<span>REQUIRED</span>
+</label>
+<input type="email" id="email" name="email" placeholder="example@mail.com" required>
+</div>
+<!-- DIVISION SELECT -->
+<div class="form-group">
+<label for="dv">DivisonSelect / 希望部門
+<span>REQUIRED</span>
+</label>
+<select id="dv" name="dv" required>
+<option value="" selected disabled>Select Category</option>
+<option value="CREATOR">CREATOR</option>
+<option value="STREAMER">STREAMER</option>
+<option value="VLRT PREMIER">VLRT PREMIER</option>
+<option value="APEX LEGENDS">APEX LEGENDS</option>
+<option value="R6 SIEGE">R6 SIEGE</option>
+<option value="STAFF">STAFF</option>
+</select>
+</div>
+<!-- X ID -->
+<div class="form-group">
+<label for="name">X ID
+<span>REQUIRED</span>
+</label>
+<input type="text" id="xid" name="xid" placeholder="Example:@Nidmegent" required>
+</div>
+<!-- Discord ID -->
+<div class="form-group">
+<label for="name">Discord ID
+<span>REQUIRED</span>
+</label>
+<input type="text" id="discoid" name="discoid" placeholder="Example:Nidmegent" required>
+</div>
+<!-- State/Province -->
+<div class="form-group">
+<label for="name">StateProvince / お住まいの都道府県
+<span>REQUIRED</span>
+</label>
+<input type="text" id="sp" name="sp" placeholder="Example:京都府" required>
+</div>
+<!-- CURRENT OCCUPATION -->
+<div class="form-group">
+<label for="co">Current Occupation / 現在のご職業
+<span>REQUIRED</span>
+</label>
+<select id="co" name="co" required>
+<option value="" selected disabled>Select Category</option>
+<option value="高校生">高校生</option>
+<option value="大学生">大学生</option>
+<option value="専門学生">専門学生</option>
+<option value="会社員">会社員</option>
+<option value="フリーター">フリーター</option>
+<option value="無職">無職</option>
+<option value="その他">その他</option>
+</select>
+</div>
+<!-- ACTIVITY RESULTS -->
+<div class="form-group">
+<label for="name">Activity Results / 活動実績
+<span>REQUIRED</span>
+</label>
+<input type="text" id="ar" name="ar" placeholder="活動実績が無い場合は「なし」とお書きください" required>
+</div>
+<!-- PR -->
+<div class="form-group">
+<label for="message">Self-Promotion / 自己PR
+<span>REQUIRED</span>
+</label>
+<textarea id="message" name="message" rows="4" placeholder="Please enter your inquiry here." required></textarea>
+</div>
+<!-- SUBMIT -->
+<div class="contact-form__submit">
+<p>Please make sure all information is correct before sending.<br>送信前にフォーム内の情報が正しいことをご確認ください。</p>
+<button type="submit" class="contact-submit">
+<span>送信する</span>
+<i class="ri-arrow-right-up-line"></i>
+</button>
+</div>
+</form>
+</div>
+</section>
+</main>
+<!--==================================================
+COMMON FOOTER
+==================================================-->
+
+<div id="site-footer"></div>
+<!--==================================================
+EMAILJS
+==================================================-->
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+
+<!--==================================================
+COMMON SCRIPT
+==================================================-->
+
+<script src="common.js"></script>
+
+
+<!--==================================================
+RECRUIT FORM SCRIPT
+==================================================-->
+
+<script src="recruit-form.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="description" content="Nidmegent Esportsが主催・運営する大会およびイベントの公式情報。">
+<title>EVENTS | Nidmegent Esports</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="event.css">
+</head>
+<body class="event-page">
+<!-- COMMON HEADER -->
+<div id="site-header"></div>
+<main>
+<!--==================================================
+EVENT HERO
+==================================================-->
+<section class="event-hero">
+<div class="container">
+<div class="event-hero__content">
+<span class="event-hero__eyebrow">NIDMEGENT ESPORTS / HOSTED EVENTS</span>
+<h1 class="event-hero__title">EVENTS</h1>
+<p class="event-hero__subtitle">Nidmegent Esportsが企画・主催する大会やイベントの情報をお届けします。</p>
+<div class="event-hero__line"></div>
+</div>
+</div>
+</section>
+<!--==================================================
+HOSTED EVENTS
+==================================================-->
+<section class="hosted-events section">
+<div class="container">
+<div class="section-header fade-up">
+<span class="section-number">01</span>
+<h2 class="section-title">HOSTED EVENTS</h2>
+</div>
+<div class="event-intro fade-up">
+<div class="event-intro__label">CREATE THE NEXT EXPERIENCE.</div>
+<p>大会・コミュニティイベントなど、Nidmegent Esportsが主催・運営するイベントをご紹介します。各イベントの詳細や参加方法は、イベント詳細からご確認ください。</p>
+</div>
+<div class="event-toolbar">
+<span class="event-toolbar__caption">OFFICIAL EVENT LIST</span>
+<span class="event-count"><strong id="eventCount">—</strong> EVENTS</span>
+</div>
+<div class="event-grid" id="eventGrid" aria-live="polite">
+<div class="event-loading"><i class="ri-loader-4-line"></i><p>イベントを読み込んでいます...</p></div>
+</div>
+</div>
+</section>
+</main>
+<!--==================================================
+EVENT MODAL
+==================================================-->
+<div class="event-modal" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+<div class="event-modal__panel">
+<button class="event-modal__close" id="eventModalClose" type="button" aria-label="閉じる"><i class="ri-close-line"></i></button>
+<span class="event-modal__eyebrow">EVENT DETAILS / NIDMEGENT ESPORTS</span>
+<div class="event-modal__title-row"><img id="eventModalLogo" class="event-modal__logo" alt="" hidden><h2 id="eventModalTitle"></h2></div>
+<div class="event-modal__meta" id="eventModalMeta"></div>
+<p class="event-modal__description" id="eventModalDescription"></p>
+<a class="event-modal__link" id="eventModalLink" href="#" target="_blank" rel="noopener noreferrer">イベント詳細を見る <i class="ri-arrow-right-up-line"></i></a>
+<p class="event-modal__no-link" id="eventModalNoLink" hidden>イベント詳細ページは現在準備中です。</p>
+</div>
+</div>
+<!-- COMMON FOOTER -->
+<div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="common.js"></script>
+<script src="event.js"></script>
+<script type="module">
+import { db } from "./firebase-config.js";
+import { collection, getDocs } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const grid = document.getElementById("eventGrid");
+const count = document.getElementById("eventCount");
+const modal = document.getElementById("eventModal");
+const modalTitle = document.getElementById("eventModalTitle");
+const modalLogo = document.getElementById("eventModalLogo");
+const modalMeta = document.getElementById("eventModalMeta");
+const modalDescription = document.getElementById("eventModalDescription");
+const modalLink = document.getElementById("eventModalLink");
+const modalNoLink = document.getElementById("eventModalNoLink");
+const closeButton = document.getElementById("eventModalClose");
+
+let lastFocusedElement = null;
+
+function toDate(value) {
+  if (value?.toDate) return value.toDate();
+  if (value instanceof Date) return value;
+  if (typeof value === "string" || typeof value === "number") {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+  return null;
+}
+
+function formatDate(value) {
+  const date = toDate(value);
+  if (!date) return "";
+  return new Intl.DateTimeFormat("ja-JP", {
+    year: "numeric", month: "2-digit", day: "2-digit",
+    weekday: "short", hour: "2-digit", minute: "2-digit"
+  }).format(date);
+}
+
+function escapeHTML(value = "") {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+function openModal(event) {
+  lastFocusedElement = document.activeElement;
+  modalTitle.textContent = event.title || "名称未設定";
+  if (event.logoUrl) {
+    modalLogo.src = event.logoUrl;
+    modalLogo.hidden = false;
+  } else {
+    modalLogo.removeAttribute("src");
+    modalLogo.hidden = true;
+  }
+  modalDescription.textContent = event.description || "イベントの詳細情報はありません。";
+  const metaItems = [
+    event.date ? formatDate(event.date) : "",
+    event.division || "",
+    event.category || ""
+  ].filter(item => String(item).trim() !== "");
+  modalMeta.innerHTML = metaItems.map(item => `<span>${escapeHTML(item)}</span>`).join("");
+  modalMeta.hidden = metaItems.length === 0;
+
+  const url = String(event.url || "").trim();
+  const validURL = /^https?:\/\/[^\s]+$/i.test(url);
+  modalLink.hidden = !validURL;
+  modalNoLink.hidden = validURL;
+  if (validURL) modalLink.href = url;
+
+  modal.classList.add("is-open");
+  document.body.style.overflow = "hidden";
+  closeButton.focus();
+}
+
+function closeModal() {
+  modal.classList.remove("is-open");
+  document.body.style.overflow = "";
+  if (lastFocusedElement?.focus) lastFocusedElement.focus();
+}
+
+closeButton.addEventListener("click", closeModal);
+modal.addEventListener("click", event => {
+  if (event.target === modal) closeModal();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+});
+
+function renderEvents(events) {
+  count.textContent = String(events.length).padStart(2, "0");
+  if (!events.length) {
+    grid.innerHTML = `<div class="event-empty"><i class="ri-calendar-event-line"></i><strong>現在、公開中の主催イベントはありません。</strong><p>新しい大会・イベント情報は、決まり次第こちらでお知らせします。</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = events.map((event, index) => {
+    const date = toDate(event.date);
+    const dateLabel = date
+      ? new Intl.DateTimeFormat("ja-JP", { year: "numeric", month: "2-digit", day: "2-digit" }).format(date)
+      : "";
+    const tag = event.category || event.division || "EVENT";
+    return `
+      <button class="event-card" type="button" data-event-index="${index}">
+        <span class="event-card__top">
+          ${dateLabel ? `<span class="event-card__date">${escapeHTML(dateLabel)}</span>` : `<span class="event-card__date event-card__date--empty" aria-hidden="true"></span>`}
+          <span class="event-card__tag">${escapeHTML(tag)}</span>
+        </span>
+        <span class="event-card__identity">
+          ${event.logoUrl ? `<img class="event-card__logo" src="${escapeHTML(event.logoUrl)}" alt="" loading="lazy">` : ""}
+          <span class="event-card__title">${escapeHTML(event.title || "名称未設定")}</span>
+        </span>
+        <span class="event-card__bottom">
+          <span>${escapeHTML(event.division || "NIDMEGENT ESPORTS")}</span>
+          <span class="event-card__open">DETAILS <i class="ri-arrow-right-up-line"></i></span>
+        </span>
+      </button>`;
+  }).join("");
+
+  grid.querySelectorAll("[data-event-index]").forEach(button => {
+    button.addEventListener("click", () => {
+      const event = events[Number(button.dataset.eventIndex)];
+      if (event) openModal(event);
+    });
+  });
+}
+
+async function loadEvents() {
+  try {
+    // Read the collection once and sort/filter client-side to avoid requiring a composite index.
+    const snapshot = await getDocs(collection(db, "hostedEvents"));
+    const events = snapshot.docs
+      .map(doc => ({ id: doc.id, ...doc.data() }))
+      .filter(event => event.status === "published")
+      .sort((a, b) => {
+        const da = toDate(a.date)?.getTime() ?? Number.MAX_SAFE_INTEGER;
+        const db = toDate(b.date)?.getTime() ?? Number.MAX_SAFE_INTEGER;
+        return da - db;
+      });
+    renderEvents(events);
+  } catch (error) {
+    console.error("Event list load failed:", error);
+    count.textContent = "—";
+    grid.innerHTML = `<div class="event-empty event-error"><i class="ri-error-warning-line"></i><strong>イベントを読み込めませんでした。</strong><p>時間をおいて再読み込みしてください。</p></div>`;
+  }
+}
+
+loadEvents();
+</script>
+</body>
+</html>

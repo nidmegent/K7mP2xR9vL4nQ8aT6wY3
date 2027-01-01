@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOG | Nidmegent Esports</title>
+<meta name="description" content="Nidmegent Esportsの活動記録、日々の出来事、イベント、メンバー、運営の裏側を届ける公式BLOG。">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com"crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="blog.css">
+<link rel="stylesheet" href="common.css">
+</head>
+<body class="blog-page">
+
+<!--==================================================
+COMMON HEADER
+==================================================-->
+<div id="site-header"></div>
+
+<main>
+<!-- ==================================================
+HERO
+================================================== -->
+
+<section class="blog-hero">
+<div class="blog-hero__bg"><span>BLOG</span></div>
+<div class="container">
+<div class="blog-hero__content">
+<span class="blog-eyebrow">NIDMEGENT / OFFICIAL BLOG</span>
+<h1>BLOG<span>.</span></h1>
+<p class="blog-hero__lead">THE LATEST<br>FROM NIDMEGENT.</p>
+<p class="blog-hero__description">Nidmegentの日々と、これからの活動を届ける。</p>
+</div></div>
+<div class="blog-hero__scroll"><span>SCROLL</span>
+<i class="ri-arrow-down-line"></i></div></section>
+<!-- ==================================================
+INTRO
+================================================== -->
+<section class="blog-intro">
+<div class="container">
+<div class="blog-section-label"><span>01</span>
+<p>ABOUT BLOG</p></div>
+<div class="blog-intro__grid">
+<div>
+<span class="blog-intro__small">BEYOND THE GAME.</span>
+</div><div>
+<h2>Nidmegentの<br><span>「今」を届ける。</span></h2>
+<p>BLOGでは、Nidmegent Esportsの活動やイベント、メンバーの日常など、NEWSだけでは伝えきれない情報を発信します。</p>
+<p>チームがどこへ向かい、何を考え、どんな挑戦を続けているのか。その一つひとつを、ここから届けていきます。</p>
+</div></div></div></section>
+<!-- ==================================================
+LATEST ARTICLES
+================================================== -->
+<section class="blog-latest">
+<div class="container">
+<div class="blog-section-heading">
+<div class="blog-section-label"><span>02</span><p>LATEST ARTICLES</p></div>
+<a href="#categories" class="blog-all-link">VIEW CATEGORIES<i class="ri-arrow-down-line"></i></a></div>
+<div class="blog-grid">
+
+<!-- ARTICLE 001 -->
+<a href="blog/001.html" class="blog-card" data-category="team">
+<div class="blog-card__image">
+<img src="images/blog01.png"alt="Nidmegent Blog #001">
+<span class="blog-card__number">#001</span>
+</div><div class="blog-card__content"><div class="blog-card__meta">
+<span>TEAM</span><time>2026.10.04</time></div>
+<h3>BLOG始めました！</h3><p>「やってみたい」を、もっと自由に。</p>
+<span class="blog-card__read">READ MORE<b>→</b></span></div></a>
+  
+</div></div></section>
+<!-- ==================================================
+CATEGORIES
+================================================== -->
+<section class="blog-categories" id="categories">
+<div class="container">
+<div class="blog-section-label"><span>04</span><p>CATEGORIES</p></div>
+<div class="blog-categories__head"><h2>EXPLORE<br><span>OUR STORIES.</span></h2><p>気になるカテゴリーから、Nidmegentの活動を探す。</p>
+</div><div class="blog-category-list">
+<button class="blog-category active" data-filter="all"type="button"><span>01</span><strong>ALL</strong><b>→</b></button>
+<button class="blog-category" data-filter="team" type="button"><span>02</span><strong>TEAM</strong><b>→</b></button>
+<button class="blog-category" data-filter="member" type="button"><span>03</span><strong>MEMBER</strong><b>→</b></button>
+</div></div></section>
+<!-- ==================================================
+FINAL CTA
+================================================== -->
+
+<section class="blog-final">
+<div class="blog-final__bg"><span>FORWARD</span></div><div class="container"><div class="blog-final__content"><span>NIDMEGENT ESPORTS</span>
+<h2>KEEP<br>PUSHING<br>FORWARD<span>.</span></h2><p>これからも、次の時代へ。</p>
+<a href="index.html" class="blog-final__button">BACK TO HOME<b>→</b></a></div></div></section>
+</main>
+<!--==================================================
+COMMON FOOTER
+==================================================-->
+<div id="site-footer"></div>
+
+<!--==================================================
+SCRIPTS
+==================================================-->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="common.js"></script>
+<script src="blog.js"></script>
+<script type="module" src="blog-firebase.js"></script>
+</body>
+</html>

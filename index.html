@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+    <!--==================== META ====================-->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Nidmegent Esports</title>
+
+    <meta name="description"
+          content="Nidmegent Esports Official WebSite">
+
+    <meta name="theme-color" content="#ffffff">
+
+    <!--==================== FONT ====================-->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+
+    <!--==================== FAVICON ====================-->
+
+    <link rel="icon"
+          href="favicon.ico"
+          type="image/x-icon">
+
+    <!--==================== REMIX ICON ====================-->
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+          rel="stylesheet">
+
+<!--==================== CSS ====================-->
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet" href="common.css">
+
+<style id="index-home-layout-root-fix">
+/* Homepage only: cancel the accidental global transform/blur applied
+   to the shared header and footer in common.css. */
+body.home-page .nd-header {
+    transform: none !important;
+    filter: none !important;
+    z-index: 1000 !important;
+}
+
+body.home-page #site-footer {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+}
+
+body.home-page #site-footer .nd-footer {
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: auto !important;
+}
+
+@media (max-width: 900px) {
+    body.home-page #site-footer .nd-footer__top {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 24px !important;
+        padding: 30px 0 !important;
+        transform: none !important;
+        filter: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    body.home-page #site-footer .nd-os__desktop {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-areas: "menu" "company" "social" !important;
+        gap: 12px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 10px !important;
+    }
+
+    body.home-page #site-footer .nd-os__window,
+    body.home-page #site-footer .nd-os__window--menu,
+    body.home-page #site-footer .nd-os__window--company,
+    body.home-page #site-footer .nd-os__window--social {
+        display: block !important;
+        position: relative !important;
+        grid-area: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        transform: none !important;
+        filter: none !important;
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+}
+</style>
+
+</head>
+
+<body class="home-page">
+
+    <!--==================================================
+    LOADER
+    ==================================================-->
+
+    <div class="loader">
+
+        <div class="loader__content">
+
+            <img
+                src="logo/loader.png"
+                alt="Nidmegent Esports"
+                class="loader__logo"
+            >
+
+            <div class="loader__line">
+
+                <span></span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!--==================== CURSOR ====================-->
+
+    <div class="cursor"></div>
+
+    <!--==================================================
+    COMMON HEADER
+    ==================================================-->
+
+    <div id="site-header"></div>
+
+    <!--==================================================
+    MAIN
+    ==================================================-->
+
+    <main>
+
+        <!--==================== HERO ====================-->
+
+        <section class="hero">
+
+    <picture class="hero__picture">
+
+        <!-- MOBILE IMAGE -->
+
+        <source
+            media="(max-width: 900px)"
+            srcset="home-mobile.png">
+
+        <!-- PC IMAGE -->
+
+        <img
+            src="home.png"
+            alt="Nidmegent Esports"
+            class="hero__image">
+
+    </picture>
+
+</section>
+
+    </main>
+
+    <!--==================================================
+    COMMON FOOTER
+    ==================================================-->
+
+    <div id="site-footer"></div>
+
+<!--==================================================
+LIBRARIES
+==================================================-->
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+
+
+<!--==================================================
+SCRIPT
+==================================================-->
+
+<script src="common.js"></script>
+
+<script src="script.js"></script>
+</body>
+
+</html>

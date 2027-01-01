@@ -1,0 +1,891 @@
+```html
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Nidmegent Esports 9th Anniversary. 9周年記念特設ページ。">
+
+<title>9th Anniversary | Nidmegent Esports</title>
+
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+<link rel="stylesheet" href="common.css">
+
+<style>
+:root {
+    --red: #e6002f;
+    --black: #090909;
+    --white: #fff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+.anniversary-page {
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+.anniversary-container {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+}
+
+/* HERO */
+
+.anniversary-hero {
+    width: 100%;
+    background: #000;
+}
+
+.anniversary-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* COUNTDOWN */
+
+.anniversary-countdown {
+    position: relative;
+    padding: 130px 20px 145px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 45%, rgba(230,0,47,.17), transparent 48%),
+        #090909;
+    overflow: hidden;
+}
+
+.anniversary-countdown::before {
+    content: "9";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -54%);
+    font-size: clamp(400px, 65vw, 900px);
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(255,255,255,.018);
+    pointer-events: none;
+}
+
+.anniversary-eyebrow,
+.countdown-label,
+.countdown-unit,
+.gifts-index,
+.sns-eyebrow {
+    position: relative;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .3em;
+}
+
+.anniversary-title {
+    position: relative;
+    margin: 25px 0 0;
+    font-size: clamp(45px, 8vw, 100px);
+    font-weight: 900;
+    line-height: .95;
+    letter-spacing: -.06em;
+}
+
+.anniversary-title span {
+    display: block;
+    color: var(--red);
+}
+
+.anniversary-subtitle {
+    position: relative;
+    margin-top: 28px;
+    color: rgba(255,255,255,.65);
+    font-size: 14px;
+    letter-spacing: .12em;
+}
+
+.countdown-label {
+    margin-top: 85px;
+    color: rgba(255,255,255,.65);
+}
+
+.countdown-grid {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(10px, 4vw, 55px);
+    margin-top: 30px;
+}
+
+.countdown-item {
+    min-width: 90px;
+}
+
+.countdown-number {
+    display: block;
+    font-size: clamp(48px, 9vw, 100px);
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit {
+    display: block;
+    margin-top: 15px;
+    font-size: 11px;
+}
+
+.countdown-separator {
+    align-self: flex-start;
+    padding-top: 8px;
+    color: var(--red);
+    font-size: clamp(30px, 5vw, 60px);
+    font-weight: 900;
+}
+
+.countdown-date {
+    position: relative;
+    margin-top: 55px;
+    color: rgba(255,255,255,.45);
+    font-size: 13px;
+    letter-spacing: .15em;
+}
+
+.countdown-finished {
+    display: none;
+    position: relative;
+    margin-top: 45px;
+    color: var(--red);
+    font-size: 24px;
+    font-weight: 900;
+}
+
+/* MESSAGE */
+
+.anniversary-message {
+    padding: 130px 20px;
+    background: #f7f7f7;
+    color: #111;
+}
+
+.anniversary-message-inner {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.message-index {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .3em;
+}
+
+.message-title {
+    margin: 30px 0;
+    font-size: clamp(35px, 6vw, 68px);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -.05em;
+}
+
+.message-title span {
+    color: var(--red);
+}
+
+.message-text {
+    max-width: 650px;
+    margin: auto;
+    color: #666;
+    font-size: 15px;
+    line-height: 2.4;
+}
+
+/* 9 GIFTS */
+
+.anniversary-gifts {
+    padding: 130px 20px;
+    background: #f5f5f5;
+    color: #111;
+}
+
+.gifts-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 65px;
+}
+
+.gifts-title {
+    margin: 20px 0 0;
+    font-size: clamp(45px, 8vw, 90px);
+    font-weight: 900;
+    line-height: .9;
+    letter-spacing: -.06em;
+}
+
+.gifts-title span {
+    color: var(--red);
+}
+
+.gifts-description {
+    color: #777;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.gifts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px 28px;
+}
+
+.gift-card {
+    display: block;
+    min-width: 0;
+    color: #111;
+    background: #fff;
+    text-decoration: none;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.gift-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 40px rgba(0,0,0,.09);
+}
+
+.gift-card__heading {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 18px;
+}
+
+.gift-number {
+    flex-shrink: 0;
+    color: var(--red);
+    font-size: clamp(40px, 5vw, 66px);
+    font-weight: 900;
+    line-height: 1;
+}
+
+.gift-card:nth-child(n+5) .gift-number {
+    color: #111;
+}
+
+.gift-card__heading h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+.gift-card__image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #e8e8e8;
+}
+
+.gift-card__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s;
+}
+
+.gift-card:hover .gift-card__image img {
+    transform: scale(1.04);
+}
+
+.gift-card__body {
+    min-height: 155px;
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+}
+
+.gift-card__body p {
+    margin: 0;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.gift-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 20px;
+    color: #b00028;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+/* OFFICIAL SNS */
+
+.anniversary-sns {
+    padding: 130px 20px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 50% 40%, rgba(230,0,47,.17), transparent 55%),
+        #090909;
+}
+
+.sns-title {
+    margin: 30px 0;
+    font-size: clamp(48px, 9vw, 105px);
+    font-weight: 900;
+    line-height: .95;
+    letter-spacing: -.07em;
+}
+
+.sns-title span {
+    color: var(--red);
+}
+
+.sns-description {
+    color: rgba(255,255,255,.55);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.sns-links {
+    max-width: 750px;
+    margin: 65px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.sns-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,.17);
+    color: #fff;
+    text-decoration: none;
+    text-align: left;
+    transition: .3s;
+}
+
+.sns-card:hover {
+    border-color: var(--red);
+    background: rgba(230,0,47,.1);
+    transform: translateY(-5px);
+}
+
+.sns-card__icon {
+    font-size: 35px;
+}
+
+.sns-card__text {
+    flex: 1;
+}
+
+.sns-card__text span {
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .15em;
+}
+
+.sns-card__text h3 {
+    margin: 7px 0 0;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.sns-card__arrow {
+    font-size: 23px;
+    color: rgba(255,255,255,.6);
+}
+
+.sns-bottom {
+    margin-top: 75px;
+    color: rgba(255,255,255,.25);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .25em;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .gifts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .anniversary-countdown {
+        padding: 95px 15px 110px;
+    }
+
+    .countdown-grid {
+        gap: 7px;
+    }
+
+    .countdown-item {
+        min-width: 48px;
+    }
+
+    .countdown-unit {
+        font-size: 9px;
+        letter-spacing: .1em;
+    }
+
+    .countdown-separator {
+        font-size: 24px;
+    }
+
+    .anniversary-message,
+    .anniversary-gifts,
+    .anniversary-sns {
+        padding: 90px 18px;
+    }
+
+    .gifts-heading {
+        display: block;
+    }
+
+    .gifts-description {
+        margin-top: 25px;
+    }
+
+    .gifts-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .sns-links {
+        grid-template-columns: 1fr;
+        margin-top: 45px;
+    }
+
+    .sns-card {
+        padding: 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body class="anniversary-page">
+
+<!-- COMMON HEADER -->
+<div id="site-header"></div>
+
+<main>
+
+<!-- HERO -->
+<section class="anniversary-hero">
+    <img src="home.png" alt="Nidmegent Esports">
+</section>
+
+<!-- COUNTDOWN -->
+<section class="anniversary-countdown">
+
+    <span class="anniversary-eyebrow">
+        NIDMEGENT ESPORTS / SPECIAL ANNIVERSARY
+    </span>
+
+    <h1 class="anniversary-title">
+        9TH
+        <span>ANNIVERSARY</span>
+    </h1>
+
+    <p class="anniversary-subtitle">
+        Keep Pushing Forward. Claim the Top.
+    </p>
+
+    <p class="countdown-label">
+        NIDMEGENT 9周年まで あと
+    </p>
+
+    <div class="countdown-grid" id="countdownGrid">
+
+        <div class="countdown-item">
+            <span class="countdown-number" id="days">000</span>
+            <span class="countdown-unit">DAYS</span>
+        </div>
+
+        <span class="countdown-separator">:</span>
+
+        <div class="countdown-item">
+            <span class="countdown-number" id="hours">00</span>
+            <span class="countdown-unit">HOURS</span>
+        </div>
+
+        <span class="countdown-separator">:</span>
+
+        <div class="countdown-item">
+            <span class="countdown-number" id="minutes">00</span>
+            <span class="countdown-unit">MINUTES</span>
+        </div>
+
+        <span class="countdown-separator">:</span>
+
+        <div class="countdown-item">
+            <span class="countdown-number" id="seconds">00</span>
+            <span class="countdown-unit">SECONDS</span>
+        </div>
+
+    </div>
+
+    <p class="countdown-date">
+        ANNIVERSARY DATE : 2027.07.31
+    </p>
+
+    <p class="countdown-finished" id="countdownFinished">
+        HAPPY 9TH ANNIVERSARY!
+    </p>
+
+</section>
+
+<!-- 01 / THANK YOU -->
+<section class="anniversary-message">
+
+    <div class="anniversary-message-inner">
+
+        <span class="message-index">01 / THANK YOU</span>
+
+        <h2 class="message-title">
+            9 YEARS OF<br>
+            <span>CHALLENGE.</span>
+        </h2>
+
+        <p class="message-text">
+            Nidmegent Esportsは、2027年7月31日に9周年を迎えます。<br>
+            これまで活動を支えてくださった皆さまに、心より感謝申し上げます。<br>
+            <br>
+            たくさんの挑戦と出会いを重ねてきた9年間。<br>
+            これからも歩みを止めることなく、新しい可能性へ挑戦し続けます。
+        </p>
+
+    </div>
+
+</section>
+
+<!-- 02 / NIDMEGENT 9 GIFTS -->
+<section class="anniversary-gifts" id="gifts">
+
+    <div class="anniversary-container">
+
+        <div class="gifts-heading">
+            <div>
+                <span class="gifts-index">02 / SPECIAL PRESENTS</span>
+                <h2 class="gifts-title">
+                    9 GIFTS<br>
+                    <span>FOR YOU.</span>
+                </h2>
+            </div>
+
+            <p class="gifts-description">
+                9周年を記念して、Nidmegentから皆さまへ。<br>
+                9つの特別なプレゼントをお届けします。
+            </p>
+        </div>
+
+        <div class="gifts-grid">
+
+            <!-- GIFT 01 -->
+            <a href="https://example.com/01" class="gift-card" target="_blank" rel="noopener noreferrer">
+                <div class="gift-card__heading">
+                    <span class="gift-number">01</span>
+                    <h3>Coming</h3>
+                </div>
+                <div class="gift-card__image">
+                    <img src="home.png" alt="プレゼント01">
+                </div>
+                <div class="gift-card__body">
+                    <p>プレゼントの内容をここに記載します。</p>
+                    <span class="gift-link">詳しく見る <i class="ri-arrow-right-line"></i></span>
+                </div>
+            </a>
+
+            <!-- GIFT 02 -->
+            <a href="https://example.com/02" class="gift-card" target="_blank" rel="noopener noreferrer">
+                <div class="gift-card__heading">
+                    <span class="gift-number">02</span>
+                    <h3>プレゼントタイトル 02</h3>
+                </div>
+                <div class="gift-card__image">
+                    <img src="assets/gifts/gift02.jpg" alt="プレゼント02">
+                </div>
+                <div class="gift-card__body">
+                    <p>プレゼントの内容をここに記載します。</p>
+                    <span class="gift-link">詳しく見る <i class="ri-arrow-right-line"></i></span>
+                </div>
+            </a>
+
+            <!-- GIFT 03 -->
+            <a href="https://example.com/03" class="gift-card" target="_blank" rel="noopener noreferrer">
+                <div class="gift-card__heading">
+                    <span class="gift-number">03</span>
+                    <h3>プレゼントタイトル 03</h3>
+                </div>
+                <div class="gift-card__image">
+                    <img src="assets/gifts/gift03.jpg" alt="プレゼント03">
+                </div>
+                <div class="gift-card__body">
+                    <p>プレゼントの内容をここに記載します。</p>
+                    <span class="gift-link">詳しく見る <i class="ri-arrow-right-line"></i></span>
+                </div>
+            </a>
+
+            <!-- GIFT 04 -->
+            <a href="https://example.com/04" class="gift-card" target="_blank" rel="noopener noreferrer">
+                <div class="gift-card__heading">
+                    <span class="gift-number">04</span>
+                    <h3>プレゼントタイトル 04</h3>
+                </div>
+                <div class="gift-card__image">
+                    <img src="assets/gifts/gift04.jpg" alt="プレゼント04">
+                </div>
+                <div class="gift-card__body">
+                    <p>プレゼントの内容をここに記載します。</p>
+                    <span class="gift-link">詳しく見る <i class="ri-arrow-right-line"></i></span>
+                </div>
+            </a>
+
+            <!-- GIFT 05 -->
+            <a href="https://example.com/05" class="gift-card" target="_blank" rel="noopener noreferrer">
+                <div class="gift-card__heading">
+                    <span class="gift-number">05</span>
+                    <h3>プレゼントタイトル 05</h3>
+                </div>
+                <div class="gift-card__image">
+                    <img src="assets/gifts/gift05.jpg" alt="プレゼント05">
+                </div>
+                <div class="gift-card__body">
+                    <p>プレゼントの内容をここに記載します。</p>
+                    <span class="gift-link">詳しく見る <i class="ri-arrow-right-line"></i></span>
+                </div>
+            </a>
+
+            <!-- GIFT 06 -->
+            <a href="https://example.com/06" class="gift-card" target="_blank" rel="noopener noreferrer">
+                <div class="gift-card__heading">
+                    <span class="gift-number">06</span>
+                    <h3>プレゼントタイトル 06</h3>
+                </div>
+                <div class="gift-card__image">
+                    <img src="assets/gifts/gift06.jpg" alt="プレゼント06">
+                </div>
+                <div class="gift-card__body">
+                    <p>プレゼントの内容をここに記載します。</p>
+                    <span class="gift-link">詳しく見る <i class="ri-arrow-right-line"></i></span>
+                </div>
+            </a>
+
+            <!-- GIFT 07 -->
+            <a href="https://example.com/07" class="gift-card" target="_blank" rel="noopener noreferrer">
+                <div class="gift-card__heading">
+                    <span class="gift-number">07</span>
+                    <h3>プレゼントタイトル 07</h3>
+                </div>
+                <div class="gift-card__image">
+                    <img src="assets/gifts/gift07.jpg" alt="プレゼント07">
+                </div>
+                <div class="gift-card__body">
+                    <p>プレゼントの内容をここに記載します。</p>
+                    <span class="gift-link">詳しく見る <i class="ri-arrow-right-line"></i></span>
+                </div>
+            </a>
+
+            <!-- GIFT 08 -->
+            <a href="https://example.com/08" class="gift-card" target="_blank" rel="noopener noreferrer">
+                <div class="gift-card__heading">
+                    <span class="gift-number">08</span>
+                    <h3>プレゼントタイトル 08</h3>
+                </div>
+                <div class="gift-card__image">
+                    <img src="assets/gifts/gift08.jpg" alt="プレゼント08">
+                </div>
+                <div class="gift-card__body">
+                    <p>プレゼントの内容をここに記載します。</p>
+                    <span class="gift-link">詳しく見る <i class="ri-arrow-right-line"></i></span>
+                </div>
+            </a>
+
+            <!-- GIFT 09 -->
+            <a href="https://example.com/09" class="gift-card" target="_blank" rel="noopener noreferrer">
+                <div class="gift-card__heading">
+                    <span class="gift-number">09</span>
+                    <h3>プレゼントタイトル 09</h3>
+                </div>
+                <div class="gift-card__image">
+                    <img src="assets/gifts/gift09.jpg" alt="プレゼント09">
+                </div>
+                <div class="gift-card__body">
+                    <p>プレゼントの内容をここに記載します。</p>
+                    <span class="gift-link">詳しく見る <i class="ri-arrow-right-line"></i></span>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- 03 / OFFICIAL SNS -->
+<section class="anniversary-sns">
+
+    <div class="anniversary-container">
+
+        <span class="sns-eyebrow">03 / CONNECT WITH US</span>
+
+        <h2 class="sns-title">
+            FOLLOW<br>
+            <span>NIDMEGENT.</span>
+        </h2>
+
+        <p class="sns-description">
+            Nidmegent Esportsの最新情報や活動の様子を発信中。<br>
+            ぜひ公式SNSをフォローしてください。
+        </p>
+
+        <div class="sns-links">
+
+            <a href="https://x.com/Nidmegent"
+               class="sns-card"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <div class="sns-card__icon">
+                    <i class="ri-twitter-x-line"></i>
+                </div>
+
+                <div class="sns-card__text">
+                    <span>OFFICIAL X</span>
+                    <h3>FOLLOW ON X</h3>
+                </div>
+
+                <i class="ri-arrow-right-up-line sns-card__arrow"></i>
+            </a>
+
+            <a href="https://www.youtube.com/@Nidmegent"
+               class="sns-card"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                <div class="sns-card__icon">
+                    <i class="ri-youtube-fill"></i>
+                </div>
+
+                <div class="sns-card__text">
+                    <span>OFFICIAL YOUTUBE</span>
+                    <h3>SUBSCRIBE</h3>
+                </div>
+
+                <i class="ri-arrow-right-up-line sns-card__arrow"></i>
+            </a>
+
+        </div>
+
+        <p class="sns-bottom">
+            KEEP PUSHING FORWARD. CLAIM THE TOP.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- COMMON FOOTER -->
+<div id="site-footer"></div>
+
+<script src="common.js"></script>
+
+<script>
+/* =========================================
+   9TH ANNIVERSARY COUNTDOWN
+   2027年7月31日 00:00 JST
+========================================= */
+
+(() => {
+
+    const targetDate = new Date("2027-07-31T00:00:00+09:00").getTime();
+
+    const daysElement = document.getElementById("days");
+    const hoursElement = document.getElementById("hours");
+    const minutesElement = document.getElementById("minutes");
+    const secondsElement = document.getElementById("seconds");
+
+    const countdownGrid = document.getElementById("countdownGrid");
+    const countdownFinished = document.getElementById("countdownFinished");
+
+    const pad = (value, length = 2) =>
+        String(value).padStart(length, "0");
+
+    function updateCountdown() {
+
+        const distance = targetDate - Date.now();
+
+        if (distance <= 0) {
+            daysElement.textContent = "000";
+            hoursElement.textContent = "00";
+            minutesElement.textContent = "00";
+            secondsElement.textContent = "00";
+
+            countdownGrid.style.display = "none";
+            countdownFinished.style.display = "block";
+            return;
+        }
+
+        const days = Math.floor(distance / 86400000);
+        const hours = Math.floor((distance / 3600000) % 24);
+        const minutes = Math.floor((distance / 60000) % 60);
+        const seconds = Math.floor((distance / 1000) % 60);
+
+        daysElement.textContent = pad(days, 3);
+        hoursElement.textContent = pad(hours);
+        minutesElement.textContent = pad(minutes);
+        secondsElement.textContent = pad(seconds);
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+})();
+</script>
+
+</body>
+</html>
+```
