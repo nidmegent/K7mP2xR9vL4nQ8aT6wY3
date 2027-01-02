@@ -207,32 +207,46 @@ PLAYER FILTER
 
 ==================================================*/
 
-// Delegated filter: works for both static cards and Firestore-rendered cards.
-const filterRoot = document.querySelector(".player-filter");
-if (filterRoot) {
-    filterRoot.addEventListener("click", (event) => {
-        const button = event.target.closest(".filter-btn");
-        if (!button || !filterRoot.contains(button)) return;
+// Robust delegated player filter (static + Firestore-rendered roster).
+document.addEventListener("DOMContentLoaded", () => {
+    const filterRoot = document.querySelector(".player-filter");
+    const grid = document.querySelector(".player-grid");
+    if (!filterRoot || !grid) return;
 
-        const filter = String(button.dataset.filter || "all").trim().toLowerCase();
-        filterRoot.querySelectorAll(".filter-btn").forEach(btn => {
-            const active = btn === button;
-            btn.classList.toggle("active", active);
-            btn.setAttribute("aria-pressed", String(active));
+    const normalize = value => String(value || "").trim().toLowerCase();
+    const applyPlayerFilter = (button) => {
+        const selected = normalize(button.dataset.filter || "all");
+        filterRoot.querySelectorAll(".filter-btn").forEach(item => {
+            const active = item === button;
+            item.classList.toggle("active", active);
+            item.setAttribute("aria-pressed", String(active));
         });
-
-        document.querySelectorAll(".player-grid .player-card").forEach((card, index) => {
-            const category = String(card.dataset.category || "").trim().toLowerCase();
-            const show = filter === "all" || category === filter;
-            card.hidden = !show;
-            if (show) {
-                card.classList.remove("is-visible");
-                card.style.transitionDelay = `${(index % 3) * 70}ms`;
+        grid.querySelectorAll(".player-card").forEach((card, index) => {
+            const category = normalize(card.dataset.category);
+            const visible = selected === "all" || category === selected;
+            card.hidden = !visible;
+            card.classList.remove("is-visible");
+            if (visible) {
+                card.style.transitionDelay = `${Math.min(index % 6, 5) * 55}ms`;
                 requestAnimationFrame(() => card.classList.add("is-visible"));
             }
         });
+    };
+
+    filterRoot.addEventListener("click", event => {
+        const button = event.target instanceof Element ? event.target.closest(".filter-btn") : null;
+        if (!button || !filterRoot.contains(button)) return;
+        event.preventDefault();
+        applyPlayerFilter(button);
     });
-}
+
+    const initial = filterRoot.querySelector(".filter-btn.active") || filterRoot.querySelector(".filter-btn");
+    if (initial) {
+        initial.setAttribute("aria-pressed", "true");
+        // Expose the function for Firestore refreshes without rebinding listeners.
+        window.applyPlayerFilter = applyPlayerFilter;
+    }
+});
 
 /*==================================================
 
