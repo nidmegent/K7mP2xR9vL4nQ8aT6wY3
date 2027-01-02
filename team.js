@@ -494,20 +494,22 @@ PLAYER CARD SCROLL REVEAL
 document.addEventListener("DOMContentLoaded", () => {
   const cards = Array.from(document.querySelectorAll(".player-card"));
   if (!cards.length) return;
-  const showAll = () => cards.forEach(card => card.classList.add("is-visible"));
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
-    showAll(); return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    cards.forEach(card => card.classList.add("is-visible"));
+    return;
   }
-  // Each card reveals in roster order as it enters the viewport.
+  if (!("IntersectionObserver" in window)) {
+    cards.forEach(card => card.classList.add("is-visible"));
+    return;
+  }
   const observer = new IntersectionObserver((entries, obs) => {
-    entries.filter(entry => entry.isIntersecting)
-      .sort((a,b) => cards.indexOf(a.target) - cards.indexOf(b.target))
-      .forEach(entry => {
-        const index = cards.indexOf(entry.target);
-        entry.target.style.transitionDelay = `${Math.min(index % 4, 3) * 150}ms`;
-        entry.target.classList.add("is-visible");
-        obs.unobserve(entry.target);
-      });
-  }, { threshold: 0.16, rootMargin: "0px 0px -55px 0px" });
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const index = cards.indexOf(entry.target);
+      entry.target.style.transitionDelay = `${(index % 3) * 90}ms`;
+      entry.target.classList.add("is-visible");
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
   cards.forEach(card => observer.observe(card));
 });
