@@ -201,9 +201,233 @@ window.addEventListener("resize",()=>{
 
 console.log("TEAM PAGE READY");
 
-/* PLAYER FILTER is handled with delegated events in players-firebase.js
-   so it continues working after Firestore replaces the player cards. */
+/*==================================================
 
+PLAYER FILTER
+
+==================================================*/
+
+// Delegated filter: works for both static cards and Firestore-rendered cards.
+const filterRoot = document.querySelector(".player-filter");
+if (filterRoot) {
+    filterRoot.addEventListener("click", (event) => {
+        const button = event.target.closest(".filter-btn");
+        if (!button || !filterRoot.contains(button)) return;
+
+        const filter = String(button.dataset.filter || "all").trim().toLowerCase();
+        filterRoot.querySelectorAll(".filter-btn").forEach(btn => {
+            const active = btn === button;
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-pressed", String(active));
+        });
+
+        document.querySelectorAll(".player-grid .player-card").forEach((card, index) => {
+            const category = String(card.dataset.category || "").trim().toLowerCase();
+            const show = filter === "all" || category === filter;
+            card.hidden = !show;
+            if (show) {
+                card.classList.remove("is-visible");
+                card.style.transitionDelay = `${(index % 3) * 70}ms`;
+                requestAnimationFrame(() => card.classList.add("is-visible"));
+            }
+        });
+    });
+}
+
+/*==================================================
+
+TEAM STATS
+
+==================================================*/
+
+document.querySelectorAll(".stat-box h2").forEach(counter => {
+
+    const target = Number(counter.dataset.target);
+
+    if (!target) return;
+
+    ScrollTrigger.create({
+
+        trigger: counter,
+
+        start: "top 85%",
+
+        once: true,
+
+        onEnter: () => {
+
+            gsap.fromTo(counter,
+
+                {
+                    innerText: 0
+                },
+
+                {
+
+                    innerText: target,
+
+                    duration: 2,
+
+                    snap: {
+                        innerText: 1
+                    },
+
+                    ease: "power2.out",
+
+                    onUpdate() {
+
+                        counter.innerText =
+                            Math.floor(counter.innerText);
+
+                    }
+
+                }
+
+            );
+
+        }
+
+    });
+
+});
+
+/*==================================================
+
+SECTION TITLE
+
+==================================================*/
+
+gsap.utils.toArray(".section-title").forEach(title=>{
+
+    gsap.from(title,{
+
+        y:80,
+
+        opacity:0,
+
+        duration:1,
+
+        ease:"power4.out",
+
+        scrollTrigger:{
+
+            trigger:title,
+
+            start:"top 90%"
+
+        }
+
+    });
+
+});
+
+/*==================================================
+
+MAGNET BUTTON
+
+==================================================*/
+
+document.querySelectorAll(".btn").forEach(button=>{
+
+    button.addEventListener("mousemove",e=>{
+
+        const rect = button.getBoundingClientRect();
+
+        const x = e.clientX - rect.left - rect.width/2;
+
+        const y = e.clientY - rect.top - rect.height/2;
+
+        gsap.to(button,{
+
+            x:x*0.18,
+
+            y:y*0.18,
+
+            duration:.35
+
+        });
+
+    });
+
+    button.addEventListener("mouseleave",()=>{
+
+        gsap.to(button,{
+
+            x:0,
+
+            y:0,
+
+            duration:.35
+
+        });
+
+    });
+
+});
+
+/*==================================================
+
+MOUSE LIGHT
+
+==================================================*/
+
+const light = document.createElement("div");
+
+light.className = "mouse-light";
+
+document.body.appendChild(light);
+
+document.addEventListener("mousemove",e=>{
+
+    gsap.to(light,{
+
+        x:e.clientX,
+
+        y:e.clientY,
+
+        duration:.3,
+
+        ease:"power2.out"
+
+    });
+
+});
+
+/*==================================================
+
+REVEAL
+
+==================================================*/
+
+gsap.utils.toArray(".fade-up").forEach(el=>{
+
+    gsap.from(el,{
+
+        y:70,
+
+        opacity:0,
+
+        duration:1,
+
+        ease:"power3.out",
+
+        scrollTrigger:{
+
+            trigger:el,
+
+            start:"top 85%"
+
+        }
+
+    });
+
+});
+
+/*==================================================
+
+READY
+
+==================================================*/
 
 window.addEventListener("load",()=>{
 
@@ -218,25 +442,24 @@ console.log("%cTEAM PAGE READY",
 /*==================================================
 PLAYER CARD SCROLL REVEAL
 ==================================================*/
-document.addEventListener("DOMContentLoaded", () => {
-  const cards = Array.from(document.querySelectorAll(".player-card"));
+const observePlayerCards = () => {
+  const cards = document.querySelectorAll(".player-grid .player-card:not([data-reveal-ready])");
   if (!cards.length) return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    cards.forEach(card => card.classList.add("is-visible"));
-    return;
-  }
-  if (!("IntersectionObserver" in window)) {
-    cards.forEach(card => card.classList.add("is-visible"));
-    return;
-  }
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const index = cards.indexOf(entry.target);
-      entry.target.style.transitionDelay = `${(index % 3) * 90}ms`;
-      entry.target.classList.add("is-visible");
-      obs.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
-  cards.forEach(card => observer.observe(card));
-});
+  cards.forEach(card => {
+    card.dataset.revealReady = "true";
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+      card.classList.add("is-visible");
+      return;
+    }
+    playerCardObserver.observe(card);
+  });
+};
+const playerCardObserver = "IntersectionObserver" in window ? new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("is-visible");
+    obs.unobserve(entry.target);
+  });
+}, { threshold: 0.08, rootMargin: "0px 0px -25px 0px" }) : null;
+document.addEventListener("DOMContentLoaded", observePlayerCards);
+window.observePlayerCards = observePlayerCards;
