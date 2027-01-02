@@ -1113,7 +1113,8 @@ END
 ==================================================*/
 
 /*==================================================
-EXPERIMENTAL PLAYER ROSTER — EDITORIAL / PLAYER DOSSIER
+NIDMEGENT PLAYER CARD DESIGN ONLY
+Keeps the existing page structure, filters and scripts.
 ==================================================*/
 .player-grid{
     width:min(1440px,90%);
@@ -1122,6 +1123,7 @@ EXPERIMENTAL PLAYER ROSTER — EDITORIAL / PLAYER DOSSIER
     align-items:stretch;
 }
 .player-card{
+    position:relative;
     max-width:none;
     min-height:500px;
     display:flex;
@@ -1146,6 +1148,7 @@ EXPERIMENTAL PLAYER ROSTER — EDITORIAL / PLAYER DOSSIER
     letter-spacing:.16em;
     text-transform:uppercase;
     writing-mode:vertical-rl;
+    pointer-events:none;
 }
 .player-card::after{
     content:"";
@@ -1163,11 +1166,13 @@ EXPERIMENTAL PLAYER ROSTER — EDITORIAL / PLAYER DOSSIER
 .player-image{
     position:absolute;
     inset:0;
+    width:100%;
     height:100%;
     aspect-ratio:auto;
     background:#292929;
 }
 .player-image img{
+    width:100%;
     height:100%;
     object-fit:cover;
     object-position:center top;
@@ -1229,25 +1234,6 @@ EXPERIMENTAL PLAYER ROSTER — EDITORIAL / PLAYER DOSSIER
 .player-meta div + div{border-color:rgba(255,255,255,.2);}
 .player-meta span{color:rgba(255,255,255,.48);font-size:.58rem;}
 .player-meta strong{color:#fff;font-size:.85rem;}
-.player-filter{
-    width:min(1440px,90%);
-    margin:0 auto 38px;
-    padding:0 0 20px;
-    border-bottom:1px solid rgba(0,0,0,.12);
-    gap:10px;
-}
-.filter-btn{
-    border:1px solid #d9d9d9;
-    border-radius:3px;
-    background:rgba(255,255,255,.8);
-    color:#242424;
-    transition:background .25s ease,color .25s ease,border-color .25s ease;
-}
-.filter-btn.active,.filter-btn:hover{
-    color:#fff!important;
-    background:#e6002f;
-    border-color:#e6002f;
-}
 @media(max-width:1050px){
     .player-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;}
     .player-card{min-height:460px;}
@@ -1257,7 +1243,5 @@ EXPERIMENTAL PLAYER ROSTER — EDITORIAL / PLAYER DOSSIER
     .player-card{min-height:480px;max-width:460px;width:100%;}
     .player-info{padding:230px 24px 14px;}
     .player-meta{margin:0 24px;padding-bottom:22px;}
-    .player-filter{width:92%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;}
-    .player-filter::-webkit-scrollbar{display:none;}
-    .filter-btn{flex:0 0 auto;}
 }
+/* END PLAYER CARD DESIGN ONLY */
