@@ -2204,83 +2204,14 @@ KYOTO CINEMATIC — WHITE EDITION
     color: #f5f5f5;
 }
 
-/*==================================================
-PLAYERS FILTER + PLAYER NAME FINAL OVERRIDES
-Match the squared NEWS filter button treatment.
-==================================================*/
-.kyoto-players .player-filter {
-    display: flex !important;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px !important;
-    margin-bottom: 70px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid rgba(0,0,0,.12);
-    overflow: visible;
-}
-.kyoto-players .player-filter .filter-btn {
-    position: relative;
-    display: inline-flex !important;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    min-height: 40px;
-    padding: 9px 16px !important;
-    border: 1px solid #d7d7d7 !important;
-    border-radius: 4px !important;
-    background: #fff !important;
-    color: #777 !important;
-    font-size: .85rem;
-    font-weight: 800;
-    letter-spacing: .12em !important;
-    line-height: 1.2;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: color .3s ease, background .3s ease, border-color .3s ease;
-}
-.kyoto-players .player-filter .filter-btn::after {
-    display: none !important;
-    content: none !important;
-}
-.kyoto-players .player-filter .filter-btn:hover,
-.kyoto-players .player-filter .filter-btn.active {
-    border-color: #e6002f !important;
-    background: #e6002f !important;
-    color: #fff !important;
-    -webkit-text-fill-color: #fff !important;
-}
-.kyoto-players .player-name {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    white-space: nowrap !important;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    overflow-wrap: normal !important;
-    word-break: keep-all !important;
-    letter-spacing: -.075em !important;
-    font-size: clamp(1.55rem, 2.45vw, 2.85rem) !important;
-    line-height: 1 !important;
-}
-@media (max-width: 768px) {
-    .kyoto-players .player-filter {
-        gap: 8px !important;
-        margin-bottom: 36px;
-        padding-bottom: 16px;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        scrollbar-width: none;
-    }
-    .kyoto-players .player-filter::-webkit-scrollbar { display: none; }
-    .kyoto-players .player-filter .filter-btn {
-        min-height: 38px;
-        padding: 8px 12px !important;
-        font-size: .72rem;
-        border-radius: 4px !important;
-    }
-    .kyoto-players .player-name {
-        font-size: clamp(1.45rem, 6.2vw, 2.35rem) !important;
-        letter-spacing: -.07em !important;
-    }
+
+/* NEWS filter hover/active contrast: keep text white on the red fill. */
+.kyoto-page.kyoto-news .news-filter .news-filter__btn:hover,
+.kyoto-page.kyoto-news .news-filter .news-filter__btn:focus-visible,
+.kyoto-page.kyoto-news .news-filter .news-filter__btn.active {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: #e6002f !important;
+  border-color: #e6002f !important;
+  opacity: 1 !important;
 }
